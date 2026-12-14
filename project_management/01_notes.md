@@ -604,6 +604,88 @@ flowchart TD
 - Level initialization method: Pending.
 - Random seed generation method: Pending.
 
+### Player
+
+#### Subject Requirements
+
+- The player must move through corridors only.
+- The player must not pass through walls.
+- The player must move in four directions.
+- Arrow keys or WASD must be supported.
+- The player starts with 3 lives.
+- Contact with a non-edible ghost causes the loss of one life.
+- The player respawns in the middle of the maze after losing a life.
+- The game ends when all lives are lost.
+- The level is completed when all pacgums are eaten.
+- The game is won when all levels are completed.
+- Eating a pacgum increases the score.
+- Eating a super-pacgum increases the score and temporarily makes ghosts edible.
+- Eating an edible ghost increases the score.
+
+#### Movement Controls
+
+| Direction | Arrow Key | WASD |
+|---|---|---|
+| Up | Up Arrow | W |
+| Down | Down Arrow | S |
+| Left | Left Arrow | A |
+| Right | Right Arrow | D |
+
+#### Movement Rules
+
+| Scenario | Expected Behavior |
+|---|---|
+| Open corridor | Allow movement |
+| Wall | Block movement |
+| Outside maze boundaries | Block movement |
+
+#### Player Interactions
+
+| Interaction | Result |
+|---|---|
+| Pacgum | Increase score |
+| Super-pacgum | Increase score and make ghosts edible |
+| Non-edible ghost | Lose one life |
+| Edible ghost | Eat ghost and increase score |
+| No remaining lives | Game over |
+| All pacgums eaten | Level completed |
+| All levels completed | Victory |
+
+#### Movement Flow
+
+```mermaid
+flowchart TD
+    A[Keyboard Input] --> B[Requested Direction]
+    B --> C{Movement Allowed?}
+    C -->|Yes| D[Update Player Position]
+    C -->|No| E[Block Movement]
+    D --> F[Check Interactions]
+```
+
+#### Life and Respawn Flow
+
+```mermaid
+flowchart TD
+    A[Ghost Collision] --> B{Ghost Edible?}
+    B -->|Yes| C[Eat Ghost]
+    C --> D[Increase Score]
+    B -->|No| E[Lose One Life]
+    E --> F{Lives Remaining?}
+    F -->|Yes| G[Respawn at Maze Center]
+    F -->|No| H[Game Over]
+```
+
+#### Implementation Decision
+
+- Player class structure: Pending.
+- Position representation: Pending.
+- Movement speed: Pending.
+- Movement method: Pending.
+- Keyboard control selection: Pending.
+- Wall collision detection: Pending.
+- Ghost collision detection: Pending.
+- Respawn mechanism: Pending.
+
 ## Possible Approaches
 
 ## Learning Notes
