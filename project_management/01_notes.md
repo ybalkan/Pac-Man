@@ -104,6 +104,60 @@ flowchart TD
 
 ## Rules and Restrictions
 
+### General Rules
+
+- Python 3.10 or later must be used.
+- All code must follow the flake8 coding standard.
+- Exceptions must be handled gracefully.
+- Unhandled exceptions during evaluation make the project non-functional.
+- Resources must be managed properly to prevent leaks.
+- Context managers should be used where possible.
+- Type hints must be used where applicable.
+- All functions must pass mypy without errors.
+- Functions and classes must include PEP 257 compliant docstrings.
+
+### Makefile Rules
+
+| Rule | Description | Status |
+|---|---|---|
+| install | Install project dependencies | Mandatory |
+| run | Execute the main program | Mandatory |
+| debug | Execute the program in debug mode | Mandatory |
+| clean | Remove temporary files and caches | Mandatory |
+| lint | Run flake8 and mypy checks | Mandatory |
+| lint-strict | Run strict type checking | Optional |
+
+#### Mandatory Lint Commands
+
+```bash
+flake8 .
+mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
+```
+
+#### Optional Strict Lint Commands
+
+```bash
+flake8 .
+mypy . --strict
+```
+
+### Development Guidelines
+
+- Create tests to verify project functionality.
+- Cover edge cases and error scenarios.
+- Test programs are not submitted or graded.
+- Include a .gitignore file for Python artifacts.
+- Use a virtual environment for dependency isolation (recommended).
+
+### AI Usage Rules
+
+- Use AI to reduce repetitive and tedious tasks.
+- Think about the problem before writing prompts.
+- Review, question and test AI-generated content.
+- Seek peer review and feedback.
+- Fully understand all AI-generated content before using it.
+- Take responsibility for the final implementation.
+- Be able to explain technical decisions during evaluation.
 ## Technical Research
 
 ## Possible Approaches
