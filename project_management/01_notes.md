@@ -250,6 +250,69 @@ flowchart TD
 
 Pending software architecture design.
 
+### Configuration
+
+#### Subject Requirements
+
+- The configuration file must use JSON format.
+- Lines starting with # must be ignored as comments.
+- Additional comment styles are optional.
+- The configuration structure can be defined by the team.
+- Configuration keys must be documented in the README.
+- Safe default values must be provided.
+- The configuration will be modified during evaluation.
+
+#### Suggested Configuration Parameters
+
+| Parameter | Suggested Default | Description |
+|---|---|---|
+| highscore_filename | Not specified | Highscore storage file |
+| level | Not specified | Array of level configurations |
+| width | Not specified | Maze width |
+| height | Not specified | Maze height |
+| lives | 3 | Initial player lives |
+| pacgum | 42 | Pacgum count |
+| points_per_pacgum | 10 | Points per pacgum |
+| points_per_super_pacgum | 50 | Points per super-pacgum |
+| points_per_ghost | 200 | Points per eaten ghost |
+| seed | 42 | Maze generation seed |
+| level_max_time | 90 | Level time limit in seconds |
+
+#### Faulty Configuration Handling
+
+| Scenario | Expected Behavior |
+|---|---|
+| Missing key | Use a safe default and log a message |
+| Invalid value | Clamp to a safe value or use a default and log a message |
+| Unknown key | Ignore the key |
+| Missing configuration file | Display a clear error |
+| Invalid JSON format | Handle the error gracefully |
+| Comment line | Ignore the line |
+
+#### Configuration Processing Flow
+
+```mermaid
+flowchart TD
+    A[Configuration File] --> B[Read File]
+    B --> C[Remove Comment Lines]
+    C --> D[Parse JSON]
+    D --> E[Validate Parameters]
+    E --> F{Valid Value?}
+    F -->|Yes| G[Use Provided Value]
+    F -->|No| H[Apply Safe Default]
+    H --> I[Log Message]
+    G --> J[Validated Configuration]
+    I --> J
+    J --> K[Initialize Game]
+```
+
+#### Implementation Decision
+
+- Configuration structure: Pending.
+- Configuration parser: Pending.
+- Validation method: Pending.
+- Default values and limits: Pending.
+
 ## Possible Approaches
 
 ## Learning Notes
