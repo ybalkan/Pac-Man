@@ -26,7 +26,7 @@
 
 ## Project Management
 
-- [Notes](project_management/notes.md)
-- [Design](project_management/design.md)
-- [Plan](project_management/plan.md)
-- [Check](project_management/check.md)
+- [Notes](project_management/01_notes.md)
+- [Design](project_management/02_design.md)
+- [Plan](project_management/03_plan.md)
+- [Check](project_management/04_check.md)
