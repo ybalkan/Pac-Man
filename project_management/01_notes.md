@@ -451,6 +451,74 @@ flowchart TD
 - Maze data representation: Pending.
 - Generator error handling: Pending.
 
+### Highscore System
+
+#### Subject Requirements
+
+- Highscores must be stored persistently.
+- The storage method can be defined by the team.
+- The implementation must be documented in the README.
+- Missing or invalid highscore files must be handled gracefully.
+- Player names must contain a maximum of 10 characters.
+- Only alphanumeric characters and spaces are allowed in player names.
+- Scores must be non-negative integers.
+- Only the top 10 highscores must be kept.
+- Highscores must include player names and scores.
+- Highscores must be loaded at game start.
+- Highscores must be saved at game end.
+- Players must be able to enter their names after winning or losing.
+- Highscores must be displayed in the main menu.
+
+#### Validation Rules
+
+| Input | Expected Behavior |
+|---|---|
+| Valid player name | Accept |
+| Name longer than 10 characters | Reject |
+| Name containing special characters | Reject |
+| Non-negative integer score | Accept |
+| Negative score | Reject |
+| Non-integer score | Reject |
+| Missing highscore file | Handle gracefully |
+| Invalid file format | Handle gracefully |
+| More than 10 scores | Keep the top 10 scores |
+
+#### Storage Candidates
+
+| Method | Advantages | Status |
+|---|---|---|
+| JSON | Simple and readable | Pending |
+| CSV | Lightweight and easy to process | Pending |
+| SQLite | Structured and persistent | Pending |
+
+#### Highscore Flow
+
+```mermaid
+flowchart TD
+    A[Start Game Application] --> B[Load Highscores]
+    B --> C[Main Menu]
+    C --> D[Start Game]
+    D --> E[Game Over or Victory]
+    E --> F[Enter Player Name]
+    F --> G{Valid Name?}
+    G -->|No| F
+    G -->|Yes| H[Add Player Score]
+    H --> I[Sort Scores]
+    I --> J[Keep Top 10]
+    J --> K[Save Highscores]
+    K --> C
+```
+
+#### Implementation Decision
+
+- Storage method: Pending.
+- Storage location: Pending.
+- Data structure: Pending.
+- Name validation method: Pending.
+- Score sorting method: Pending.
+- Equal score handling: Pending.
+- File error handling: Pending.
+
 ## Possible Approaches
 
 ## Learning Notes
