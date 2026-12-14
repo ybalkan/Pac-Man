@@ -695,6 +695,86 @@ flowchart TD
 - Ghost collision detection: Pending.
 - Respawn mechanism: Pending.
 
+### Ghost AI
+
+#### Subject Requirements
+
+- Four ghosts must move autonomously through the maze.
+- Ghosts must move through corridors only.
+- Ghosts must chase the player when not edible.
+- Ghosts must run away from the player when edible.
+- Eaten ghosts must respawn in their original corners after a delay.
+- The chase behavior can be defined by the team.
+
+#### Ghost States
+
+| State | Behavior |
+|---|---|
+| Chase | Move towards the player |
+| Frightened | Move away from the player |
+| Eaten | Wait for respawn |
+| Respawn | Return to the original corner |
+
+#### Ghost State Flow
+
+```mermaid
+stateDiagram-v2
+    [*] --> Chase
+    Chase --> Frightened: Super-pacgum eaten
+    Frightened --> Chase: Power-up expires
+    Frightened --> Eaten: Player eats ghost
+    Eaten --> Respawn: Respawn timer expires
+    Respawn --> Chase
+```
+
+#### Ghost Behavior Illustration
+
+![Ghost Behavior](../assets/ghost.svg)
+
+- Chase: Follow the player.
+- Frightened: Escape from the player.
+- Eaten / Respawn: Return to the original corner after a delay.
+
+#### Movement Algorithm Candidates
+
+| Algorithm | Description | Status |
+|---|---|---|
+| Random | Select a random valid direction | Pending |
+| Distance-based | Select directions based on player distance | Pending |
+| BFS | Find the shortest path through the maze | Pending |
+| A* | Find a path using a heuristic | Pending |
+
+#### Ghost Personality Candidates
+
+| Ghost | Color | Classic Behavior |
+|---|---|---|
+| Blinky | Red | Direct pursuit |
+| Pinky | Pink | Ambush the player |
+| Inky | Cyan | Unpredictable movement |
+| Clyde | Orange | Mixed behavior |
+
+Individual ghost personalities are optional design candidates.
+
+#### Research Tasks
+
+- Understand autonomous movement.
+- Research pathfinding algorithms.
+- Compare chase strategies.
+- Determine escape behavior.
+- Determine ghost respawn behavior.
+- Evaluate movement performance.
+
+#### Implementation Decision
+
+- Ghost class structure: Pending.
+- Chase algorithm: Pending.
+- Escape algorithm: Pending.
+- Individual ghost personalities: Pending.
+- Ghost movement speed: Pending.
+- Edible state duration: Pending.
+- Respawn delay: Pending.
+- State transition rules: Pending.
+
 ## Possible Approaches
 
 ## Learning Notes
