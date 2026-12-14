@@ -1217,6 +1217,94 @@ flowchart TD
 - Packaging script: Pending.
 - Build and release process: Pending.
 
+### Project Management
+
+#### Subject Requirements
+
+- Use a structured project management approach.
+- Provide evidence of project management activities.
+- Maintain a dedicated project management directory.
+- Document project analysis and technical decisions.
+- Track planned and actual progress.
+- Document team organization and responsibilities.
+- Identify risks and possible mitigation strategies.
+- Document acceptance tests and discovered bugs.
+- Record blockers, conflicts and their resolutions.
+
+#### Project Management Structure
+
+| File | Purpose |
+|---|---|
+| 01_notes.md | Subject analysis, research and requirements |
+| 02_design.md | Software architecture and technical design |
+| 03_plan.md | Task distribution, timeline and progress tracking |
+| 04_check.md | Testing, validation and acceptance criteria |
+
+#### Team Organization
+
+| Member | Login | Team |
+|---|---|---|
+| Yusuf Balkan | ybalkan | Ragnarok |
+| Kerem Şener | ksener | Ragnarok |
+
+#### Collaboration Principles
+
+- Discuss technical decisions together.
+- Distribute development tasks according to the project plan.
+- Participate in development and testing.
+- Review each other's implementations.
+- Document important decisions and changes.
+- Ensure both members understand the complete project.
+
+#### Project Management Activities
+
+- Subject analysis.
+- Technical research.
+- Software architecture design.
+- Task distribution.
+- Development planning.
+- Progress tracking.
+- Risk management.
+- Testing and validation.
+- Final review.
+
+### README Requirements
+
+#### General Rules
+
+- The README.md file must be located at the repository root.
+- The README must be written in English.
+- The first line must follow the mandatory 42 format.
+- The README must explain the project to unfamiliar readers.
+
+#### Mandatory First Line
+
+*This project has been created as part of the 42 curriculum by ybalkan, ksener.*
+
+#### Required Sections
+
+| Section | Purpose |
+|---|---|
+| Description | Project overview and objectives |
+| Instructions | Installation and execution |
+| Resources | References and AI usage |
+| Configuration | Configuration structure and default values |
+| Highscore | Highscore implementation and design choices |
+| Maze Generation | Assigned A-Maze-ing package integration |
+| Implementation | Technical implementation summary |
+| General Software Architecture | Modules, classes and relationships |
+| Project Management | Management overview and documentation link |
+
+#### Implementation Decision
+
+- Project management directory: project_management/
+- Documentation format: Markdown.
+- Version control: Git.
+- README language: English.
+- Task distribution: Pending.
+- Development timeline: Pending.
+- Technical decisions: Pending.
+
 ## Possible Approaches
 
 ## Learning Notes
