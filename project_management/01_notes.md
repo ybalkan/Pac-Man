@@ -158,8 +158,49 @@ mypy . --strict
 - Fully understand all AI-generated content before using it.
 - Take responsibility for the final implementation.
 - Be able to explain technical decisions during evaluation.
+
 ## Technical Research
 
+### Graphical Library
+
+#### Subject Restrictions
+
+- MLX or a similar graphical library must be used.
+- Every graphical library function used must have an MLX equivalent.
+- Functions without an MLX equivalent are not allowed.
+
+#### Required Graphical Operations
+
+- Window creation and management.
+- Image creation and rendering.
+- Drawing game elements.
+- Keyboard input handling.
+- Event handling.
+- Screen updates.
+- Text rendering.
+- Resource cleanup.
+
+#### Library Candidates
+
+| Library | Language | Status |
+|---|---|---|
+| MiniLibX | C / Python bindings | Pending research |
+| Pygame | Python | Pending research |
+| Tkinter | Python | Pending research |
+| PySDL2 | Python | Pending research |
+
+#### Selection Criteria
+
+- Compatibility with subject restrictions.
+- Ease of development.
+- Python integration.
+- Performance.
+- Cross-platform support.
+- Packaging and deployment compatibility.
+
+#### Final Decision
+
+Pending technical research and team discussion.
 ## Possible Approaches
 
 ## Learning Notes
