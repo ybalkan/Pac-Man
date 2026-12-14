@@ -1050,6 +1050,101 @@ flowchart TD
 - Timeout behavior: Pending.
 - Pause and resume mechanism: Pending.
 
+### User Interface
+
+#### Subject Requirements
+
+- The game must provide a main menu.
+- The player must be able to view highscores.
+- The game must provide controls and instructions.
+- The HUD must always be visible during gameplay.
+- The game must provide a pause menu.
+- The game must provide a game over screen.
+- The game must provide a victory screen.
+- Players must be able to enter their names after winning or losing.
+
+#### Main Menu
+
+| Option | Description |
+|---|---|
+| Start Game | Start a new game |
+| View Highscores | Display the top 10 scores |
+| Instructions | Display game controls and rules |
+| Exit | Close the application |
+
+#### In-Game HUD
+
+| Element | Description |
+|---|---|
+| Score | Current player score |
+| Lives | Remaining player lives |
+| Level | Current level number |
+| Time | Remaining level time |
+
+The HUD must remain visible during gameplay.
+
+#### Pause Menu
+
+| Option | Description |
+|---|---|
+| Resume | Continue the current game |
+| Main Menu | Exit the current game and return to the main menu |
+
+#### Game Over Screen
+
+- Display the final score.
+- Request the player's name.
+- Save the highscore.
+
+#### Victory Screen
+
+- Display a congratulatory message.
+- Display the final score.
+- Request the player's name.
+- Save the highscore.
+
+#### Screen Navigation Flow
+
+```mermaid
+flowchart TD
+    A[Main Menu] --> B[Start Game]
+    A --> C[Highscores]
+    A --> D[Instructions]
+    A --> E[Exit]
+    C --> A
+    D --> A
+    B --> F[Game Screen]
+    F --> G[Pause Menu]
+    G -->|Resume| F
+    G -->|Main Menu| A
+    F --> H[Game Over]
+    F --> I[Victory]
+    H --> J[Player Name Input]
+    I --> J
+    J --> K[Save Highscore]
+    K --> A
+```
+
+#### Research Tasks
+
+- Determine screen layout and dimensions.
+- Design menu navigation.
+- Determine HUD positioning.
+- Determine text rendering methods.
+- Determine player name input handling.
+- Design consistent colors and visual elements.
+- Verify graphical library compatibility.
+
+#### Implementation Decision
+
+- Visual theme: Pending.
+- Window dimensions: Pending.
+- Screen management: Pending.
+- Menu navigation method: Pending.
+- HUD layout: Pending.
+- Font selection: Pending.
+- Asset management: Pending.
+
 ## Possible Approaches
 
 ## Learning Notes
