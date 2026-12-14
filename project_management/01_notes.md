@@ -902,6 +902,63 @@ flowchart TD
 - Cheat mode indicator: Pending.
 - Highscore integration: Pending.
 
+### Scoring System
+
+#### Subject Requirements
+
+- Eating a pacgum increases the score by X points.
+- Eating a super-pacgum increases the score by Y points.
+- Eating an edible ghost increases the score by Z points.
+- The score must never decrease.
+- The score must be preserved between levels.
+- The final score must be displayed at game end.
+
+#### Scoring Events
+
+| Event | Score Change | Suggested Value |
+|---|---|---|
+| Eat pacgum | +X | 10 |
+| Eat super-pacgum | +Y | 50 |
+| Eat edible ghost | +Z | 200 |
+| Lose a life | No change | 0 |
+| Complete a level | Preserve score | 0 |
+
+#### Configuration Parameters
+
+| Parameter | Suggested Default |
+|---|---|
+| points_per_pacgum | 10 |
+| points_per_super_pacgum | 50 |
+| points_per_ghost | 200 |
+
+#### Score Calculation
+
+Total Score = (Pacgums × X) + (Super-pacgums × Y) + (Ghosts × Z)
+
+#### Scoring Flow
+
+```mermaid
+flowchart TD
+    A[Game Event] --> B{Event Type}
+    B -->|Pacgum| C[Add X Points]
+    B -->|Super-pacgum| D[Add Y Points]
+    B -->|Edible Ghost| E[Add Z Points]
+    B -->|Life Lost| F[Preserve Score]
+    C --> G[Update Score]
+    D --> G
+    E --> G
+    F --> G
+    G --> H[Update HUD]
+```
+
+#### Implementation Decision
+
+- Score management structure: Pending.
+- Score update method: Pending.
+- Score configuration values: Pending.
+- HUD integration: Pending.
+- Highscore integration: Pending.
+
 ## Possible Approaches
 
 ## Learning Notes
