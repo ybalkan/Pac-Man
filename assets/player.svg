@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 215" width="640" height="430">
+<rect width="320" height="215" rx="10" fill="#090910"/>
+<rect x="88" y="12" width="48" height="48" fill="#242477" stroke="#3434ce"/>
+<rect x="136" y="12" width="48" height="48" fill="#101018" stroke="#3434ce"/>
+<rect x="184" y="12" width="48" height="48" fill="#242477" stroke="#3434ce"/>
+<rect x="88" y="60" width="48" height="48" fill="#101018" stroke="#3434ce"/>
+<rect x="136" y="60" width="48" height="48" fill="#101018" stroke="#3434ce"/>
+<rect x="184" y="60" width="48" height="48" fill="#101018" stroke="#3434ce"/>
+<rect x="88" y="108" width="48" height="48" fill="#242477" stroke="#3434ce"/>
+<rect x="136" y="108" width="48" height="48" fill="#101018" stroke="#3434ce"/>
+<rect x="184" y="108" width="48" height="48" fill="#242477" stroke="#3434ce"/>
+<path d="M160 84 L173 75 A16 16 0 1 0 173 93 Z" fill="#facc15"/>
+<path transform="rotate(0 160 84)" d="M160 61 L160 27 M154 34 L160 27 L166 34" stroke="#4ade80" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="rotate(90 160 84)" d="M160 61 L160 27 M154 34 L160 27 L166 34" stroke="#4ade80" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="rotate(180 160 84)" d="M160 61 L160 27 M154 34 L160 27 L166 34" stroke="#4ade80" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="rotate(270 160 84)" d="M160 61 L160 27 M154 34 L160 27 L166 34" stroke="#4ade80" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#eeeeee" font-family="sans-serif" font-size="11"><text x="160" y="184" text-anchor="middle">Four-directional movement</text><rect x="74" y="198" width="10" height="10" rx="2" fill="#3434ce"/><text x="90" y="207">Wall</text><path d="M145 203 H159 M154 198 L159 203 L154 208" stroke="#4ade80" stroke-width="2" fill="none"/><text x="165" y="207">Allowed movement</text></g></svg>
