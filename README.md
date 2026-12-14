@@ -1,5 +1,11 @@
 *This project has been created as part of the 42 curriculum by ybalkan, ksener.*
 
+
+
+![Pac-Man Banner](assets/banner.png)
+
+
+
 # Pac-Man
 
 > Ghosts! More ghosts!
