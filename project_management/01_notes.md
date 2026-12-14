@@ -844,6 +844,64 @@ stateDiagram-v2
 - Power-up timer management: Pending.
 - Power-up stacking behavior: Pending.
 
+### Cheat Mode
+
+#### Subject Requirements
+
+- A cheat mode must be available.
+- Cheat mode must facilitate peer evaluation.
+- Reviewers must be able to test game features easily.
+- Cheat mode features can be defined by the team.
+
+#### Suggested Cheat Features
+
+| Feature | Description | Status |
+|---|---|---|
+| Invincibility | Prevent the player from losing lives | Pending |
+| Level Skip | Immediately complete the current level | Pending |
+| Ghost Freeze | Stop ghost movement | Pending |
+| Extra Lives | Increase the player's remaining lives | Pending |
+| Increased Speed | Increase player movement speed | Pending |
+
+#### Evaluation Scenarios
+
+| Feature | Testing Purpose |
+|---|---|
+| Invincibility | Explore the maze without losing lives |
+| Level Skip | Test level progression and victory |
+| Ghost Freeze | Test player movement and pacgum collection |
+| Extra Lives | Test the life and respawn systems |
+| Increased Speed | Explore levels more quickly |
+
+#### Cheat Mode Flow
+
+```mermaid
+flowchart TD
+    A[Game Running] --> B{Cheat Mode Enabled?}
+    B -->|No| C[Normal Gameplay]
+    B -->|Yes| D[Enable Cheat Controls]
+    D --> E[Select Cheat Feature]
+    E --> F[Apply Cheat Effect]
+    F --> G[Continue Gameplay]
+```
+
+#### Research Tasks
+
+- Determine how cheat mode is activated.
+- Select useful cheat features.
+- Determine keyboard shortcuts.
+- Determine how cheat mode status is displayed.
+- Determine whether cheat scores should be saved.
+- Ensure cheat mode does not break normal gameplay.
+
+#### Implementation Decision
+
+- Activation method: Pending.
+- Available cheat features: Pending.
+- Keyboard shortcuts: Pending.
+- Cheat mode indicator: Pending.
+- Highscore integration: Pending.
+
 ## Possible Approaches
 
 ## Learning Notes
