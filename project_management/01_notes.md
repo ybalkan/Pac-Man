@@ -201,6 +201,55 @@ mypy . --strict
 #### Final Decision
 
 Pending technical research and team discussion.
+
+### Command Line Interface (CLI)
+
+#### Program Usage
+
+```bash
+python3 pac-man.py config.json
+```
+
+#### Subject Requirements
+
+- The main script must be named pac-man.py.
+- The program must accept exactly one argument.
+- The argument must be a JSON configuration file.
+- The configuration filename is not fixed.
+- Errors must be handled gracefully.
+- Error messages must be clear and understandable.
+- Python tracebacks must not be displayed to the user.
+
+#### Input Scenarios
+
+| Command | Expected Behavior |
+|---|---|
+| python3 pac-man.py config.json | Load configuration and start |
+| python3 pac-man.py custom.json | Load configuration and start |
+| python3 pac-man.py | Display an error |
+| python3 pac-man.py a.json b.json | Display an error |
+| python3 pac-man.py missing.json | Display an error |
+| python3 pac-man.py config.txt | Display an error |
+
+#### General Execution Flow
+
+```mermaid
+flowchart TD
+    A[Start Program] --> B{Valid Arguments?}
+    B -->|No| C[Display Error]
+    B -->|Yes| D{JSON File Exists?}
+    D -->|No| C
+    D -->|Yes| E[Load Configuration]
+    E --> F[Validate Configuration]
+    F --> G[Initialize Game]
+    G --> H[Main Menu]
+    C --> I[Exit Program]
+```
+
+#### Implementation Decision
+
+Pending software architecture design.
+
 ## Possible Approaches
 
 ## Learning Notes
