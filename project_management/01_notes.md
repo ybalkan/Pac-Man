@@ -313,6 +313,144 @@ flowchart TD
 - Validation method: Pending.
 - Default values and limits: Pending.
 
+### A-Maze-ing Package Integration
+
+#### Subject Requirements
+
+- An external A-Maze-ing package must be used.
+- Writing a custom maze generator is not allowed.
+- The assigned package must be used without modification.
+- The package will be reinstalled during peer evaluation.
+- Our loader must adapt to the assigned package interface.
+- The PERFECT parameter must be set to False.
+- Maze generation errors must be handled gracefully.
+
+#### Package Information
+
+| Property | Value |
+|---|---|
+| Package name | mazegenerator |
+| Package version | 2.1.0 |
+| Package archive | mazegenerator-2.1.0-py3-none-any.whl |
+| Package format | Python Wheel |
+| Package source | Another 42 team |
+| License | MIT |
+| Package modification | Not allowed |
+| Main class | MazeGenerator |
+| Declared external dependencies | None |
+| PERFECT | False |
+| Output format | list[list[int]] |
+
+#### Package Structure
+
+```text
+mazegenerator-2.1.0-py3-none-any.whl
+├── mazegenerator/
+│   ├── __init__.py
+│   └── mazegenerator.py
+└── mazegenerator-2.1.0.dist-info/
+    ├── METADATA
+    ├── WHEEL
+    ├── top_level.txt
+    └── RECORD
+```
+
+#### Package Installation
+
+```bash
+pip install mazegenerator-2.1.0-py3-none-any.whl
+```
+
+The package must be installed without modifying its source code.
+
+#### Package Interface
+
+```python
+from mazegenerator import MazeGenerator
+
+generator = MazeGenerator(
+    size=(20, 20),
+    perfect=False,
+    seed=42
+)
+
+maze = generator.maze
+```
+
+This is an illustrative usage example.
+The final maze dimensions will be defined during software design.
+
+#### Public API
+
+| Property / Method | Description |
+|---|---|
+| MazeGenerator() | Initialize the maze generator |
+| generate(seed=0) | Generate a maze |
+| maze | Access the maze grid |
+| maze_entry | Access entry coordinates |
+| maze_exit | Access exit coordinates |
+| shortest_path | Access the shortest path as a string or boolean |
+
+#### Package Features
+
+- Configurable maze dimensions.
+- Perfect and imperfect maze generation.
+- Configurable entry and exit coordinates.
+- Reproducible maze generation using a seed.
+- Random maze generation.
+- Two-dimensional integer grid representation.
+- Wall encoding.
+- Built-in shortest path functionality.
+- A 42 pattern inside the maze.
+
+#### Integration Flow
+
+```mermaid
+flowchart TD
+    A[Validated Configuration] --> B[Maze Loader]
+    B --> C[External A-Maze-ing Package]
+    C --> D{Generation Successful?}
+    D -->|Yes| E[Generated Maze Grid]
+    D -->|No| F[Handle Error]
+    E --> G[Game Maze Representation]
+    G --> H[Pac-Man Game]
+```
+
+#### Package Observations
+
+- The package documentation and source code contain differences.
+- The documentation describes a default maze size of 20x20.
+- The actual constructor uses a default maze size of 15x15.
+- The documentation includes an example using width and height arguments.
+- The actual constructor uses the size argument.
+- Integration must follow the actual package interface.
+- Runtime behavior must be verified before implementation.
+
+#### Research Tasks
+
+- Inspect the maze generation algorithm.
+- Understand the wall encoding system.
+- Verify maze generation with perfect=False.
+- Verify fixed and random seed behavior.
+- Verify the coordinate system.
+- Identify valid maze dimensions.
+- Understand the effect of the 42 pattern.
+- Determine valid player and ghost spawn positions.
+- Verify the generated maze connectivity.
+- Test package installation and execution.
+- Handle generator failures without modifying the package.
+
+#### Implementation Decision
+
+- External package: mazegenerator v2.1.0.
+- Package modification: Not allowed.
+- Perfect maze generation: Disabled.
+- Package location: Pending.
+- Dependency management: Pending.
+- Maze loader design: Pending.
+- Maze data representation: Pending.
+- Generator error handling: Pending.
+
 ## Possible Approaches
 
 ## Learning Notes
