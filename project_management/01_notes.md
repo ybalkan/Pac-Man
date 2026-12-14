@@ -1305,6 +1305,59 @@ flowchart TD
 - Development timeline: Pending.
 - Technical decisions: Pending.
 
+### Submission and Peer Review
+
+#### Subject Requirements
+
+- Submit the project through the Git repository.
+- Only files inside the repository will be evaluated.
+- Verify file and directory names before submission.
+- Be prepared for possible code modifications during evaluation.
+- Understand the implementation and its technical decisions.
+
+#### Recode Scenarios
+
+| Scenario | Description |
+|---|---|
+| Behavior Change | Modify an existing game mechanic |
+| Code Modification | Write or rewrite a small piece of code |
+| Feature Addition | Implement a simple additional feature |
+| Display Modification | Change a graphical element |
+| Data Structure Modification | Adapt a structure to store new information |
+
+#### Submission Preparation
+
+- Verify all mandatory requirements.
+- Verify configuration handling.
+- Verify assigned maze generator integration.
+- Verify game mechanics.
+- Verify highscore persistence.
+- Verify cheat mode functionality.
+- Verify graphical interface.
+- Verify packaging and deployment.
+- Verify Makefile commands.
+- Verify Flake8 and Mypy compliance.
+- Verify project management documentation.
+- Verify README completeness.
+- Verify repository contents.
+
+#### Peer Review Preparation
+
+- Understand the complete software architecture.
+- Understand all modules and their responsibilities.
+- Explain technical decisions and alternatives.
+- Demonstrate all mandatory game features.
+- Demonstrate configuration changes.
+- Demonstrate package regeneration.
+- Practice possible code modifications.
+
+#### Implementation Decision
+
+- Final acceptance tests: Pending.
+- Submission verification: Pending.
+- Peer review preparation: Pending.
+- Recode practice: Pending.
+
 ## Possible Approaches
 
 ## Learning Notes
