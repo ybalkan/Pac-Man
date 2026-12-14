@@ -639,6 +639,15 @@ flowchart TD
 | Wall | Block movement |
 | Outside maze boundaries | Block movement |
 
+#### Movement Illustration
+
+![Player Movement](../assets/player.svg)
+
+- Yellow: Player.
+- Green arrows: Allowed movement directions.
+- Blue cells: Walls.
+- Dark cells: Walkable corridors.
+
 #### Player Interactions
 
 | Interaction | Result |
