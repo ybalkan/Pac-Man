@@ -775,6 +775,75 @@ Individual ghost personalities are optional design candidates.
 - Respawn delay: Pending.
 - State transition rules: Pending.
 
+### Pacgums and Super-pacgums
+
+#### Subject Requirements
+
+- Pacgums must be placed in most corridors.
+- Super-pacgums must be placed in the four corners of the maze.
+- Pacgums must be represented as small dots.
+- Super-pacgums must be represented as larger dots.
+- Eating a pacgum increases the score by X points.
+- Eating a super-pacgum increases the score by Y points.
+- Eating a super-pacgum temporarily makes ghosts edible.
+
+#### Pacgum Types
+
+| Property | Pacgum | Super-pacgum |
+|---|---|---|
+| Appearance | Small dot | Large dot |
+| Quantity | Configurable | 4 |
+| Location | Most corridors | Four corners |
+| Suggested score | 10 | 50 |
+| Special effect | None | Ghosts become edible |
+
+#### Pacgum Illustration
+
+![Pacgum Types](../assets/pacgum.svg)
+
+- Pacgum: Increases the score.
+- Super-pacgum: Increases the score and temporarily makes ghosts edible.
+
+#### Collection Flow
+
+```mermaid
+flowchart TD
+    A[Player Reaches Pacgum] --> B{Pacgum Type}
+    B -->|Normal| C[Increase Score]
+    B -->|Super| D[Increase Score]
+    D --> E[Activate Power-up]
+    E --> F[Ghosts Become Edible]
+    C --> G[Remove Collected Pacgum]
+    F --> G
+```
+
+#### Power-up Flow
+
+```mermaid
+stateDiagram-v2
+    [*] --> Normal
+    Normal --> Powered: Super-pacgum eaten
+    Powered --> Normal: Power-up expires
+```
+
+#### Research Tasks
+
+- Determine valid pacgum positions.
+- Determine pacgum distribution rules.
+- Determine how collected pacgums are removed.
+- Determine power-up duration.
+- Determine behavior when another super-pacgum is collected.
+- Ensure all required pacgums are reachable.
+
+#### Implementation Decision
+
+- Pacgum data representation: Pending.
+- Pacgum placement algorithm: Pending.
+- Collection detection: Pending.
+- Power-up duration: Pending.
+- Power-up timer management: Pending.
+- Power-up stacking behavior: Pending.
+
 ## Possible Approaches
 
 ## Learning Notes
