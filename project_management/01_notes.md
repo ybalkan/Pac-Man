@@ -959,6 +959,97 @@ flowchart TD
 - HUD integration: Pending.
 - Highscore integration: Pending.
 
+### Game Progression
+
+#### Subject Requirements
+
+- The game must contain at least 10 levels.
+- Each level must have a time limit.
+- The timeout behavior can be defined by the team.
+- Completing a level unlocks the next level.
+- The player's score must be preserved between levels.
+- The player's remaining lives must be preserved between levels.
+- The game ends when all levels are completed.
+- The game ends when all player lives are lost.
+- The player must be able to pause and resume the game.
+- The final score must be displayed after winning or losing.
+- The player must be able to enter a name to save the highscore.
+- The player must return to the main menu after the game ends.
+
+#### Game States
+
+| State | Description |
+|---|---|
+| Main Menu | Waiting for player selection |
+| Playing | Active gameplay |
+| Paused | Gameplay temporarily stopped |
+| Level Completed | Current level successfully completed |
+| Game Over | Game ended unsuccessfully |
+| Victory | All levels completed |
+| Highscore Entry | Waiting for player name |
+
+#### Level Transition Rules
+
+| Property | Behavior |
+|---|---|
+| Score | Preserved |
+| Remaining lives | Preserved |
+| Maze | Regenerated |
+| Player position | Reset |
+| Ghost positions | Reset |
+| Pacgums | Regenerated |
+| Level timer | Reset |
+| Level number | Increased |
+
+#### Game Progression Flow
+
+```mermaid
+flowchart TD
+    A[Main Menu] --> B[Start Game]
+    B --> C[Initialize Level]
+    C --> D[Playing]
+    D -->|Pause| E[Paused]
+    E -->|Resume| D
+    D -->|All Pacgums Eaten| F{Final Level?}
+    F -->|No| G[Next Level]
+    G --> C
+    F -->|Yes| H[Victory]
+    D -->|No Lives Remaining| I[Game Over]
+    D -->|Time Expired| J[Apply Timeout Rule]
+    H --> K[Display Final Score]
+    I --> K
+    K --> L[Enter Player Name]
+    L --> M[Save Highscore]
+    M --> A
+```
+
+#### Time Management
+
+| Property | Value |
+|---|---|
+| Time limit | Configurable |
+| Suggested default | 90 seconds |
+| Timer reset | At each new level |
+| Timer during pause | Proposed: Stop |
+| Timeout behavior | Pending |
+
+#### Timeout Behavior Candidates
+
+| Behavior | Description | Status |
+|---|---|---|
+| Restart Level | Restart the current level | Pending |
+| Lose a Life | Remove one player life | Pending |
+| Game Over | End the current game | Pending |
+
+#### Implementation Decision
+
+- Total number of levels: Pending (minimum 10).
+- Game state management: Pending.
+- Level transition mechanism: Pending.
+- Timer implementation: Pending.
+- Timeout behavior: Pending.
+- Pause and resume mechanism: Pending.
+
 ## Possible Approaches
 
 ## Learning Notes
