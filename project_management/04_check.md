@@ -104,6 +104,31 @@ after applying corrections.
 
 ## Edge Cases
 
+### Maze and Movement
+
+- [ ] `--/--/---- - --:--` Minimum supported maze size works.
+- [ ] `--/--/---- - --:--` Player cannot move outside maze boundaries.
+- [ ] `--/--/---- - --:--` Simultaneous movement inputs are handled correctly.
+- [ ] `--/--/---- - --:--` Rapid direction changes work correctly.
+- [ ] `--/--/---- - --:--` BFS handles unreachable destinations.
+
+### Gameplay
+
+- [ ] `--/--/---- - --:--` Simultaneous ghost collisions are handled correctly.
+- [ ] `--/--/---- - --:--` A pacgum cannot be collected twice.
+- [ ] `--/--/---- - --:--` Multiple super-pacgums are handled correctly.
+- [ ] `--/--/---- - --:--` Power-up expiration works during ghost collisions.
+- [ ] `--/--/---- - --:--` Level completion at the time limit is handled correctly.
+- [ ] `--/--/---- - --:--` Repeated pause and resume do not affect timers.
+- [ ] `--/--/---- - --:--` Starting a new game resets the previous game state.
+
+### Highscores
+
+- [ ] `--/--/---- - --:--` Empty highscore list is handled correctly.
+- [ ] `--/--/---- - --:--` Equal scores are handled consistently.
+- [ ] `--/--/---- - --:--` Zero score is accepted.
+- [ ] `--/--/---- - --:--` Player name length limit is enforced.
+
 ## Error Handling
 
 ## Bugs and Fixes
