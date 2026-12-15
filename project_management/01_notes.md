@@ -1,3 +1,5 @@
+[← Back to README](../README.md)
+
 # Notes
 
 > Ragnarok — Yusuf Balkan (ybalkan) & Kerem Şener (ksener)
