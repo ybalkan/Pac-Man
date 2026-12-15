@@ -1,3 +1,6 @@
+from src.models.direction import Direction
+
+
 class Player:
     """Represent the Pac-Man player."""
 
@@ -8,3 +11,4 @@ class Player:
         self.spawn_x = x
         self.spawn_y = y
         self.lives = lives
+        self.direction: Direction | None = None
