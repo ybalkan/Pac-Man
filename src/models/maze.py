@@ -6,4 +6,9 @@ class Maze:
         if not grid or not grid[0]:
             raise ValueError("Maze cannot be empty.")
 
+        self.grid = grid
+        self.height = len(grid)
+        self.width = len(grid[0])
 
+        if any(len(row) != self.width for row in grid):
+            raise ValueError("Maze rows must have equal lengths.")
