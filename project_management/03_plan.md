@@ -1,3 +1,4 @@
+
 [← Back to README](../README.md)
 
 # Plan
@@ -107,7 +108,7 @@ Record the actual completion date and time for each task.
 - [ ] `--/--/---- - --:--` Configuration validation.
 - [x] `15/12/2026 - 19:34` Direction model.
 - [x] `15/12/2026 - 21:51` Maze model.
-- [ ] `--/--/---- - --:--` Player model.
+- [x] `15/12/2026 - 22:38` Player model.
 - [ ] `--/--/---- - --:--` Ghost model.
 - [ ] `--/--/---- - --:--` BFS pathfinding.
 - [ ] `--/--/---- - --:--` Ghost behavior.
