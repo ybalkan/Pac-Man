@@ -328,3 +328,39 @@ The following details will be finalized during development:
 - Maze generator integration details.
 - Graphical library compatibility.
 - Packaging and deployment compatibility.
+
+
+## Module Interfaces
+
+All modules should follow the same data conventions to ensure compatibility during development and integration.
+
+- Maze: `list[list[int]]`
+- Position: `tuple[int, int]`
+- Direction: `Enum`
+- Walls: Bitmask
+- Lives and score: `int`
+- Time: `float` (seconds)
+- Game state: `Enum`
+- Configuration: Pydantic `BaseModel`
+
+### Coordinate System
+
+- Positions are represented as `(x, y)`.
+- The top-left corner is `(0, 0)`.
+- X increases to the right.
+- Y increases downwards.
+- Maze cells are accessed using `maze[y][x]`.
+
+### Direction System
+
+- North: 1
+- East: 2
+- South: 4
+- West: 8
+
+### Integration Rules
+
+- Game logic and rendering must remain independent.
+- All modules must use the same coordinate and direction conventions.
+- Shared interfaces must be agreed upon before implementation.
+- Class and function names will be determined during development.
