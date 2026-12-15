@@ -95,17 +95,17 @@ Record the actual completion date and time for each task.
 - [x] `--/--/---- - --:--` Repository setup.
 - [x] `--/--/---- - --:--` Subject analysis.
 - [x] `--/--/---- - --:--` Initial technical research.
-- [x] `15/12/2026 - --:--` Software architecture design.
-- [x] `14/12/2026 - --:--` Project structure creation.
-- [x] `15/12/2026 - --:--` External package added.
+- [x] `15/12/2026 - 12:27` Software architecture design.
+- [x] `14/12/2026 - 21:32` Project structure creation.
+- [x] `15/12/2026 - 15:18` External package added.
 - [ ] `--/--/---- - --:--` Project planning.
 - [ ] `--/--/---- - --:--` Development environment setup.
 
 ### Core System & AI — Yusuf
 
 - [ ] `--/--/---- - --:--` Configuration validation.
-- [ ] `--/--/---- - --:--` Direction model.
-- [ ] `--/--/---- - --:--` Maze model.
+- [x] `15/12/2026 - 19:34` Direction model.
+- [x] `15/12/2026 - 21:51` Maze model.
 - [ ] `--/--/---- - --:--` Player model.
 - [ ] `--/--/---- - --:--` Ghost model.
 - [ ] `--/--/---- - --:--` BFS pathfinding.
