@@ -249,3 +249,57 @@ date and time.
 - [ ] `--/--/---- - --:--` Project submission.
 
 ## Risks and Problems
+
+### Potential Risks
+
+#### External Maze Generator
+
+- Risk: Package compatibility or unexpected maze output.
+- Prevention: Test the package early and adapt our loader
+  without modifying the assigned package.
+
+#### Graphical Library
+
+- Risk: Pygame compatibility with subject requirements.
+- Prevention: Verify that the graphical functions used
+  have MiniLibX equivalents.
+
+#### Module Integration
+
+- Risk: Incompatible interfaces between team members.
+- Prevention: Agree on shared data structures and module
+  interfaces before implementation.
+
+#### Ghost AI and Performance
+
+- Risk: Incorrect pathfinding or slow ghost movement.
+- Prevention: Test BFS independently and avoid unnecessary
+  path calculations during the game loop.
+
+#### Game Stability
+
+- Risk: Unexpected collisions, timer errors, or invalid data.
+- Prevention: Test edge cases and handle errors gracefully.
+
+#### Packaging and Deployment
+
+- Risk: Missing dependencies or assets in the packaged game.
+- Prevention: Test the packaged application before deployment.
+
+#### Time Management
+
+- Risk: Development delays and uneven workload.
+- Prevention: Track progress daily, prioritize mandatory
+  requirements, and redistribute tasks when necessary.
+
+### Problem Log
+
+No active blockers recorded.
+
+Each encountered problem should include:
+
+- Date.
+- Problem description.
+- Responsible member.
+- Status.
+- Solution.
