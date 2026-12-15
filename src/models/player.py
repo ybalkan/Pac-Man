@@ -35,3 +35,7 @@ class Player:
         self.x = self.spawn_x
         self.y = self.spawn_y
         self.direction = None
+
+    def is_alive(self) -> bool:
+        """Check whether the player has remaining lives."""
+        return self.lives > 0
