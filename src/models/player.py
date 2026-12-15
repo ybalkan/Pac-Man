@@ -24,3 +24,8 @@ class Player:
         self.direction = direction
 
         return True
+
+    def lose_life(self) -> None:
+        """Decrease the player's remaining lives."""
+        if self.lives > 0:
+            self.lives -= 1
