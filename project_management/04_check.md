@@ -1,3 +1,4 @@
+
 [← Back to README](../README.md)
 
 # Check
@@ -8,7 +9,7 @@ Document failures in Bugs and Fixes and retest after corrections.
 
 ## Requirements Checklist
 
-- [ ] `--/--/---- - --:--` Python 3.10 or higher.
+- [x] `15/12/2026 - 20:13` Python 3.10 or higher.
 - [ ] `--/--/---- - --:--` Object-oriented and modular architecture.
 - [ ] `--/--/---- - --:--` Graphical functions have MiniLibX equivalents.
 - [ ] `--/--/---- - --:--` Assigned maze generator used without modification.
@@ -24,9 +25,24 @@ Document failures in Bugs and Fixes and retest after corrections.
 - [ ] `--/--/---- - --:--` Lines starting with # are ignored.
 - [ ] `--/--/---- - --:--` Configuration changes affect gameplay correctly.
 
+### Direction
+
+- [x] `15/12/2026 - 21:34` Direction bitmasks are correct.
+- [x] `15/12/2026 - 21:34` Opposite directions are correctly identified.
+- [x] `15/12/2026 - 21:34` Coordinate changes are correct for all four directions.
+
 ### Maze and Levels
 
-- [ ] `--/--/---- - --:--` Maze generation works with PERFECT disabled.
+- [x] `15/12/2026 - 19:31` Maze generation works with PERFECT disabled.
+- [x] `15/12/2026 - 19:32` Maze generation is reproducible with the same seed.
+- [x] `15/12/2026 - 19:33` Tested different seeds produce different mazes.
+- [x] `15/12/2026 - 21:51` Maze dimensions are correctly identified.
+- [x] `15/12/2026 - 21:51` Maze boundary validation works for tested positions.
+- [x] `15/12/2026 - 21:52` Maze cell values are correctly retrieved.
+- [x] `15/12/2026 - 21:51` Wall bitmasks are correctly interpreted for the tested cell.
+- [x] `15/12/2026 - 21:53` Movement validation works for the tested cell.
+- [x] `15/12/2026 - 21:54` Accessible neighboring cells are correctly identified for the tested cell.
+- [x] `15/12/2026 - ??:??` Adjacent cell walls are consistent throughout the tested maze.
 - [ ] `--/--/---- - --:--` First level uses a fixed seed.
 - [ ] `--/--/---- - --:--` Subsequent levels use random seeds.
 - [ ] `--/--/---- - --:--` Player spawns at the center.
@@ -129,9 +145,31 @@ Document failures in Bugs and Fixes and retest after corrections.
 - [ ] `--/--/---- - --:--` Errors produce clear messages without tracebacks.
 - [ ] `--/--/---- - --:--` Resources are released correctly on exit.
 
+## Code Quality
+
+### Core System & AI
+
+- [x] `15/12/2026 - 21:20` direction.py passes Flake8 and mypy.
+- [x] `15/12/2026 - 21:20` maze.py passes Flake8 and mypy.
+- [ ] `--/--/---- - --:--` player.py passes Flake8 and mypy.
+- [ ] `--/--/---- - --:--` ghost.py passes Flake8 and mypy.
+- [ ] `--/--/---- - --:--` pathfinding.py passes Flake8 and mypy.
+- [ ] `--/--/---- - --:--` config.py passes Flake8 and mypy.
+- [ ] `--/--/---- - --:--` highscore.py passes Flake8 and mypy.
+
+### Gameplay & Rendering
+
+- [ ] `--/--/---- - --:--` engine.py passes Flake8 and mypy.
+- [ ] `--/--/---- - --:--` level.py passes Flake8 and mypy.
+- [ ] `--/--/---- - --:--` collision.py passes Flake8 and mypy.
+- [ ] `--/--/---- - --:--` score.py passes Flake8 and mypy.
+- [ ] `--/--/---- - --:--` renderer.py passes Flake8 and mypy.
+- [ ] `--/--/---- - --:--` menu.py passes Flake8 and mypy.
+- [ ] `--/--/---- - --:--` hud.py passes Flake8 and mypy.
+
 ## Bugs and Fixes
 
-No bugs recorded yet.
+No functional bugs recorded yet.
 
 ### Bug Report Template
 
