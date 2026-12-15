@@ -34,3 +34,11 @@ class Maze:
         """Check whether movement in the given direction is possible."""
         if not self.in_bounds(x, y):
             return False
+
+        next_x = x + direction.dx
+        next_y = y + direction.dy
+
+        if not self.in_bounds(next_x, next_y):
+            return False
+
+        return not self.has_wall(x, y, direction)
