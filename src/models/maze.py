@@ -12,3 +12,7 @@ class Maze:
 
         if any(len(row) != self.width for row in grid):
             raise ValueError("Maze rows must have equal lengths.")
+
+    def in_bounds(self, x: int, y: int) -> bool:
+        """Check whether a position is inside the maze."""
+        return 0 <= x < self.width and 0 <= y < self.height
