@@ -23,3 +23,7 @@ class Maze:
             raise ValueError("Position is outside the maze.")
 
         return self.grid[y][x]
+
+    def has_wall(self, x: int, y: int, direction: Direction) -> bool:
+        """Check whether a cell has a wall in the given direction."""
+        return bool(self.get_cell(x, y) & direction.value)
