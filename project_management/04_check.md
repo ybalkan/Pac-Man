@@ -180,3 +180,34 @@ No bugs recorded yet.
 - **Status:** Open / In Progress / Fixed / Verified
 
 ## Final Checklist
+
+### Code Quality
+
+- [ ] `--/--/---- - --:--` Flake8 passes without errors.
+- [ ] `--/--/---- - --:--` Mypy passes with required flags.
+- [ ] `--/--/---- - --:--` All required Makefile commands work.
+- [ ] `--/--/---- - --:--` Unnecessary files and debug code are removed.
+
+### Validation
+
+- [ ] `--/--/---- - --:--` All mandatory requirements are satisfied.
+- [ ] `--/--/---- - --:--` All test scenarios pass.
+- [ ] `--/--/---- - --:--` All identified bugs are resolved and verified.
+- [ ] `--/--/---- - --:--` Game works after a clean installation.
+
+### Packaging and Deployment
+
+- [ ] `--/--/---- - --:--` Packaging script works correctly.
+- [ ] `--/--/---- - --:--` Packaged game is fully functional.
+- [ ] `--/--/---- - --:--` In-package instructions are included.
+- [ ] `--/--/---- - --:--` Game is available on Itch.io as a free,
+  unlisted or private build.
+
+### Documentation and Submission
+
+- [ ] `--/--/---- - --:--` README contains all required sections.
+- [ ] `--/--/---- - --:--` Project management documents are updated.
+- [ ] `--/--/---- - --:--` Repository contains all required files.
+- [ ] `--/--/---- - --:--` Repository is synchronized with the remote.
+- [ ] `--/--/---- - --:--` Both members can explain and modify the code.
+- [ ] `--/--/---- - --:--` Project is ready for peer review.
