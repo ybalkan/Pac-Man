@@ -93,9 +93,9 @@ Record the actual completion date and time for each task.
 
 ### Preparation
 
-- [x] `--/--/---- - --:--` Repository setup.
-- [x] `--/--/---- - --:--` Subject analysis.
-- [x] `--/--/---- - --:--` Initial technical research.
+- [x] `13/12/2026 - ??:??` Repository setup.
+- [x] `13/12/2026 - ??:??` Subject analysis.
+- [x] `14/12/2026 - ??:??` Initial technical research.
 - [x] `15/12/2026 - 12:27` Software architecture design.
 - [x] `14/12/2026 - 21:32` Project structure creation.
 - [x] `15/12/2026 - 15:18` External package added.
