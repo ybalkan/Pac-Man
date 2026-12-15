@@ -22,6 +22,25 @@ In Pac-Man, the maze is an input to the game system.
 
 ## Technical Decisions
 
+- **Language:** Python 3.10+
+- **Architecture:** Modular and object-oriented
+- **Graphical Library:** Pygame
+- **Maze Generation:** External A-Maze-ing package
+- **Maze Representation:** 2D list
+- **Movement System:** Grid-based movement
+- **Ghost Pathfinding:** BFS
+- **Game States:** Enum
+- **Time Management:** Python time module
+- **Configuration:** JSON
+- **Highscore Storage:** JSON
+- **Packaging:** PyInstaller
+- **Deployment:** Itch.io
+
+The project follows a minimal architecture focused on
+simplicity, readability, maintainability, and subject compliance.
+
+Technical choices are subject to compatibility testing.
+
 ## Project Structure
 
 ## File Responsibilities
