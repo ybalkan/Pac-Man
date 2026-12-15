@@ -287,6 +287,84 @@ The player can:
 
 - Release graphical resources.
 - Close the application safely.
+
 ## Game Mechanics
+
+### Maze and Level Structure
+
+- The game contains at least 10 levels.
+- Mazes are generated using the assigned external package.
+- The first level uses a fixed seed.
+- Subsequent levels use randomly generated mazes.
+- The player starts in the center of the maze.
+- Four ghosts start in the four corners.
+
+### Player
+
+- Moves in four directions using keyboard controls.
+- Moves only through accessible corridors.
+- Starts with three lives by default.
+- Loses a life when touching a non-edible ghost.
+- Respawns in the center after losing a life.
+- Loses the game when no lives remain.
+
+### Ghosts
+
+- Move autonomously through accessible corridors.
+- Chase the player using BFS pathfinding.
+- Move away from the player when edible.
+- Temporarily disappear when eaten.
+- Respawn at their original corners after a delay.
+
+### Pacgums and Power-ups
+
+- Regular pacgums are placed in most corridors.
+- Super-pacgums are placed in the four corners.
+- Collected pacgums are removed from the maze.
+- Super-pacgums temporarily make ghosts edible.
+- Ghosts return to their normal state when the effect expires.
+
+### Scoring
+
+- Regular pacgums increase the score.
+- Super-pacgums provide additional points.
+- Eating edible ghosts provides additional points.
+- Point values are defined in the configuration.
+- The score never decreases.
+
+### Level Progression
+
+- Each level has a time limit.
+- Collecting all pacgums completes the level.
+- Score and remaining lives are preserved between levels.
+- Level-specific states are reset when a new level begins.
+- Completing all levels results in victory.
+
+### Pause
+
+- Player and ghost movements are suspended.
+- Level and power-up timers are suspended.
+- Gameplay continues from the previous state when resumed.
+
+### Cheat Mode
+
+Cheat mode facilitates peer review and gameplay testing.
+
+Proposed features:
+
+- Invincibility.
+- Level skipping.
+- Ghost freezing.
+- Extra lives.
+- Increased player speed.
+
+### Pending Decisions
+
+- Timeout behavior.
+- Player and ghost movement speeds.
+- Power-up duration.
+- Ghost respawn delay.
+- Ghost behavior variations.
+- Cheat activation controls.
 
 ## Game Scenarios
