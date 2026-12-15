@@ -164,4 +164,19 @@ after applying corrections.
 
 ## Bugs and Fixes
 
+No bugs recorded yet.
+
+### Bug Report Template
+
+- **ID:** BUG-001
+- **Date:** --/--/---- - --:--
+- **Module:**
+- **Description:**
+- **Expected Behavior:**
+- **Actual Behavior:**
+- **Cause:**
+- **Solution:**
+- **Responsible:**
+- **Status:** Open / In Progress / Fixed / Verified
+
 ## Final Checklist
