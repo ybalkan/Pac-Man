@@ -52,10 +52,20 @@ Document failures in Bugs and Fixes and retest after corrections.
 
 ### Player
 
+- [x] `15/12/2026 - 22:38` Player initialization works.
+- [x] `15/12/2026 - 22:38` Player movement works in the tested direction.
+- [x] `15/12/2026 - 22:38` Player direction updates after movement.
+- [x] `15/12/2026 - 22:38` Movement outside maze boundaries is prevented for tested positions.
+- [x] `15/12/2026 - 22:38` Player starts with three lives by default.
+- [x] `15/12/2026 - 22:38` Life reduction works.
+- [x] `15/12/2026 - 22:38` Player respawns at the initial position.
+- [x] `15/12/2026 - 22:38` Movement direction resets after respawn.
+- [x] `15/12/2026 - 22:38` Remaining lives are preserved after respawn.
+- [x] `15/12/2026 - 22:38` Alive status detection works.
+- [x] `15/12/2026 - 22:38` Lives cannot decrease below zero through life reduction.
 - [ ] `--/--/---- - --:--` Four-direction movement works.
 - [ ] `--/--/---- - --:--` Arrow keys and WASD controls work.
 - [ ] `--/--/---- - --:--` Player cannot cross walls or maze boundaries.
-- [ ] `--/--/---- - --:--` Player starts with three lives by default.
 - [ ] `--/--/---- - --:--` Normal ghost collision removes one life.
 - [ ] `--/--/---- - --:--` Player respawns at the center after losing a life.
 
@@ -151,7 +161,7 @@ Document failures in Bugs and Fixes and retest after corrections.
 
 - [x] `15/12/2026 - 21:20` direction.py passes Flake8 and mypy.
 - [x] `15/12/2026 - 21:20` maze.py passes Flake8 and mypy.
-- [ ] `--/--/---- - --:--` player.py passes Flake8 and mypy.
+- [x] `15/12/2026 - 22:40` player.py passes Flake8 and mypy.
 - [ ] `--/--/---- - --:--` ghost.py passes Flake8 and mypy.
 - [ ] `--/--/---- - --:--` pathfinding.py passes Flake8 and mypy.
 - [ ] `--/--/---- - --:--` config.py passes Flake8 and mypy.
