@@ -1,11 +1,14 @@
 from src.models.direction import Direction
 from src.models.maze import Maze
 
+
 class Ghost:
     """Represent a ghost in the Pac-Man game."""
+
     def __init__(self, x: int, y: int) -> None:
         """Initialize the ghost with a spawn position."""
         self.x = x
         self.y = y
         self.spawn_x = x
         self.spawn_y = y
+        self.direction: Direction | None = None
