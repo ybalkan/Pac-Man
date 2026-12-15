@@ -1,4 +1,4 @@
-[← Back to README](../README.md)v
+[← Back to README](../README.md)
 
 # Check
 
