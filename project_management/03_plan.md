@@ -1,21 +1,142 @@
+
 # Plan
 
 ## Team
 
+**Team Name:** Ragnarok
+
 - Yusuf Balkan (ybalkan)
-- Kerem (ksener)
+- Kerem Şener (ksener)
 
 ## Responsibilities
 
+- Both members actively participate in development.
+- Technical decisions are discussed together.
+- Tasks are distributed according to experience and workload.
+- Each member reviews the other's implementation.
+- Components are tested before integration.
+- Documentation is updated throughout development.
+- Both members understand the complete codebase.
+
 ## Development Steps
+
+### Phase 1: Project Setup
+
+- Create the project structure.
+- Configure dependencies and development environment.
+- Prepare the Makefile and configuration file.
+- Install and test the assigned maze generator.
+
+### Phase 2: Core Models and Data
+
+- Implement Pydantic configuration validation.
+- Implement direction, maze, player, and ghost models.
+- Integrate the external maze generator.
+- Implement highscore storage.
+
+### Phase 3: Core Gameplay
+
+- Implement the game engine and game loop.
+- Implement level initialization.
+- Implement movement and collision detection.
+- Implement pacgum collection and scoring.
+- Establish basic graphical rendering.
+
+### Phase 4: Ghost AI
+
+- Implement BFS pathfinding.
+- Implement chasing and fleeing behaviors.
+- Implement edible states and ghost respawning.
+
+### Phase 5: Game Progression
+
+- Implement lives and power-up effects.
+- Implement timers and level transitions.
+- Implement pause and resume.
+- Implement victory and defeat conditions.
+- Implement cheat mode.
+
+### Phase 6: User Interface
+
+- Complete graphical rendering.
+- Implement menus and HUD.
+- Implement highscore and instructions screens.
+- Implement victory, game-over, and name input screens.
+
+### Phase 7: Testing and Integration
+
+- Test individual components and complete gameplay.
+- Test invalid inputs and edge cases.
+- Fix bugs and verify subject compliance.
+- Run linting and type checks.
+
+### Phase 8: Packaging and Delivery
+
+- Package and test the application.
+- Deploy the game to Itch.io.
+- Complete documentation.
+- Prepare for peer review.
 
 ## Task Distribution
 
 ### Yusuf
 
+**Primary Focus:** Core System & AI
+
+Assigned modules:
+
+- `src/models/direction.py`
+- `src/models/player.py`
+- `src/models/ghost.py`
+- `src/models/maze.py`
+- `src/ai/pathfinding.py`
+- `src/io/config.py`
+- `src/io/highscore.py`
+
+Responsibilities:
+
+- Data modeling and Pydantic validation.
+- Maze representation and accessibility.
+- Player and ghost models.
+- BFS pathfinding and ghost behavior.
+- Configuration and highscore management.
+
 ### Kerem
 
+**Primary Focus:** Gameplay & Rendering
+
+Assigned modules:
+
+- `src/game/engine.py`
+- `src/game/level.py`
+- `src/game/collision.py`
+- `src/game/score.py`
+- `src/rendering/renderer.py`
+- `src/rendering/menu.py`
+- `src/rendering/hud.py`
+
+Responsibilities:
+
+- Game engine and game loop.
+- Level management and progression.
+- Collision detection and scoring.
+- Game states and timers.
+- Graphical rendering and user interface.
+
 ### Shared Tasks
+
+- External maze generator integration.
+- Development environment configuration.
+- Technical decisions and module interfaces.
+- Component integration.
+- Code review and testing.
+- Bug fixing.
+- Documentation.
+- Packaging and deployment.
+- Peer review preparation.
+
+Task distribution may be adjusted according to
+workload and development progress.
 
 ## Timeline
 
