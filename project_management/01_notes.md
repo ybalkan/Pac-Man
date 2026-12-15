@@ -93,6 +93,13 @@ mypy . --strict
 
 Use MLX or a similar library. Every graphical library function used must have an MLX equivalent. Verify window creation, drawing, images, keyboard input, events, screen updates, text rendering and cleanup before selecting a library.
 
+### Choice
+
+- Preferred library: Pygame.
+- Reason: Simple and suitable for 2D game development.
+- Restriction: Only functions with an MLX equivalent.
+- Status: API compatibility verification pending.
+
 ### Command Line and Configuration
 
 ```bash
