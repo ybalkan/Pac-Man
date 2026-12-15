@@ -1,4 +1,5 @@
-
+from src.models.direction import Direction
+from src.models.maze import Maze
 
 class Ghost:
     """Represent a ghost in the Pac-Man game."""
