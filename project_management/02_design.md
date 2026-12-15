@@ -368,3 +368,87 @@ Proposed features:
 - Cheat activation controls.
 
 ## Game Scenarios
+
+### Scenario 1: Starting a New Game
+
+- The player selects Start Game.
+- The score is initialized to zero.
+- The player receives the configured number of lives.
+- The first level is generated.
+- Gameplay begins.
+
+### Scenario 2: Movement and Walls
+
+- The player attempts to move in a direction.
+- If the corridor is accessible, movement is allowed.
+- If a wall blocks the direction, movement is prevented.
+
+### Scenario 3: Collecting a Pacgum
+
+- The player reaches a cell containing a pacgum.
+- The pacgum is removed.
+- The score increases.
+
+### Scenario 4: Collecting a Super-Pacgum
+
+- The player collects a super-pacgum.
+- The score increases.
+- Ghosts become temporarily edible.
+- Ghosts move away from the player.
+- The effect expires after a defined duration.
+
+### Scenario 5: Collision with a Normal Ghost
+
+- The player touches a non-edible ghost.
+- The player loses one life.
+- If lives remain, the player respawns in the center.
+- Otherwise, the game ends.
+
+### Scenario 6: Collision with an Edible Ghost
+
+- The player touches an edible ghost.
+- The score increases.
+- The ghost temporarily disappears.
+- The ghost respawns at its original corner after a delay.
+
+### Scenario 7: Level Completion
+
+- The player collects all remaining pacgums.
+- The current level is completed.
+- Score and remaining lives are preserved.
+- The next level begins.
+
+### Scenario 8: Level Timeout
+
+- The level timer reaches zero.
+- The configured timeout behavior is applied.
+
+The exact timeout behavior remains to be decided.
+
+### Scenario 9: Pause and Resume
+
+- The player pauses the game.
+- Gameplay and timers are suspended.
+- The player resumes the game or returns to the main menu.
+
+### Scenario 10: Victory
+
+- The player completes all levels.
+- The victory screen displays the final score.
+- The player enters a name.
+- The highscore records are updated.
+- The main menu is displayed.
+
+### Scenario 11: Game Over
+
+- The player loses all remaining lives.
+- The game-over screen displays the final score.
+- The player enters a name.
+- The highscore records are updated.
+- The main menu is displayed.
+
+### Scenario 12: Cheat Mode
+
+- Cheat mode is activated.
+- The reviewer uses the available cheat features.
+- Specific game mechanics can be tested more easily.
