@@ -1,4 +1,5 @@
 from src.models.direction import Direction
+from src.models.maze import Maze
 
 
 class Player:
@@ -12,3 +13,6 @@ class Player:
         self.spawn_y = y
         self.lives = lives
         self.direction: Direction | None = None
+
+    def move(self, maze: Maze, direction: Direction) -> bool:
+        """Move the player if the requested direction is accessible."""
