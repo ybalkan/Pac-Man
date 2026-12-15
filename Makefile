@@ -1,7 +1,7 @@
 PYTHON := .venv/bin/python
 CONFIG ?= config.json
 
-.PHONY: install run debug
+.PHONY: install run debug clean
 
 install:
 	uv venv --python python3 .venv
@@ -12,4 +12,9 @@ run:
 
 debug:
 	$(PYTHON) -m pdb pac-man.py "$(CONFIG)"
+
+clean:
+	find . -path './.venv' -prune -o -type d -name '__pycache__' -exec rm -rf {} +
+	find . -path './.venv' -prune -o -type f -name '*.pyc' -exec rm -f {} +
+	rm -rf .mypy_cache .pytest_cache .ruff_cache
 
