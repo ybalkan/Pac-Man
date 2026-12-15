@@ -43,6 +43,64 @@ Technical choices are subject to compatibility testing.
 
 ## Project Structure
 
+```text
+Pac-Man/
+├── assets/
+├── packages/
+├── project_management/
+│   ├── 01_notes.md
+│   ├── 02_design.md
+│   ├── 03_plan.md
+│   └── 04_check.md
+│
+├── src/
+│   ├── __init__.py
+│   │
+│   ├── models/
+│   │   ├── __init__.py
+│   │   ├── player.py
+│   │   └── ghost.py
+│   │
+│   ├── game/
+│   │   ├── __init__.py
+│   │   ├── engine.py
+│   │   ├── maze.py
+│   │   └── collision.py
+│   │
+│   ├── rendering/
+│   │   ├── __init__.py
+│   │   ├── renderer.py
+│   │   └── menu.py
+│   │
+│   └── io/
+│       ├── __init__.py
+│       ├── config.py
+│       └── highscore.py
+│
+├── pac-man.py
+├── config.json
+├── requirements.txt
+├── Makefile
+├── build.spec
+├── .gitignore
+└── README.md
+```
+
+The project follows a minimal, modular, and object-oriented
+architecture organized into four main components:
+
+- **Models:** Player and ghost entities.
+- **Game:** Game logic, maze management, and collisions.
+- **Rendering:** Graphical interface and menus.
+- **I/O:** Configuration and persistent highscore management.
+
+Game logic remains independent of the graphical library.
+
+The external maze generation package is stored in `packages/`
+and used without modification.
+
+The packaging structure is subject to compatibility testing.
+
 ## File Responsibilities
 
 ## Classes and Functions
