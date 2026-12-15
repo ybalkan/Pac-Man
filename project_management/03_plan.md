@@ -188,6 +188,64 @@ workload and development progress.
 
 The timeline may be adjusted according to development
 progress, technical issues, and team availability.
+
+
 ## Progress
+
+Completed tasks are marked with their actual completion
+date and time.
+
+### Preparation
+
+- [x] `--/--/---- - --:--` Repository setup.
+- [x] `--/--/---- - --:--` Subject analysis.
+- [x] `--/--/---- - --:--` Initial technical research.
+- [x] `15/12/2026 - --:--` Software architecture design.
+- [x] `15/12/2026 - 18:57` Project structure creation.
+- [x] `15/12/2026 - 18:57` External package added.
+- [ ] `--/--/---- - --:--` Project planning.
+- [ ] `--/--/---- - --:--` Development environment setup.
+
+### Core System & AI — Yusuf
+
+- [ ] `--/--/---- - --:--` Configuration validation.
+- [ ] `--/--/---- - --:--` Direction model.
+- [ ] `--/--/---- - --:--` Maze model.
+- [ ] `--/--/---- - --:--` Player model.
+- [ ] `--/--/---- - --:--` Ghost model.
+- [ ] `--/--/---- - --:--` BFS pathfinding.
+- [ ] `--/--/---- - --:--` Ghost behavior.
+- [ ] `--/--/---- - --:--` Highscore management.
+
+### Gameplay & Rendering — Kerem
+
+- [ ] `--/--/---- - --:--` Game engine.
+- [ ] `--/--/---- - --:--` Level management.
+- [ ] `--/--/---- - --:--` Collision detection.
+- [ ] `--/--/---- - --:--` Scoring system.
+- [ ] `--/--/---- - --:--` Graphical rendering.
+- [ ] `--/--/---- - --:--` Menus.
+- [ ] `--/--/---- - --:--` HUD.
+- [ ] `--/--/---- - --:--` Game progression.
+- [ ] `--/--/---- - --:--` Cheat mode.
+
+### Integration and Testing — Shared
+
+- [ ] `--/--/---- - --:--` External maze generator integration.
+- [ ] `--/--/---- - --:--` Component integration.
+- [ ] `--/--/---- - --:--` Complete gameplay testing.
+- [ ] `--/--/---- - --:--` Error and edge case testing.
+- [ ] `--/--/---- - --:--` Bug fixing.
+- [ ] `--/--/---- - --:--` Linting and type checking.
+- [ ] `--/--/---- - --:--` Subject compliance verification.
+
+### Packaging and Delivery — Shared
+
+- [ ] `--/--/---- - --:--` Application packaging.
+- [ ] `--/--/---- - --:--` Packaged application testing.
+- [ ] `--/--/---- - --:--` Itch.io deployment.
+- [ ] `--/--/---- - --:--` Documentation completion.
+- [ ] `--/--/---- - --:--` Final review.
+- [ ] `--/--/---- - --:--` Project submission.
 
 ## Risks and Problems
