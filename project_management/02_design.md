@@ -222,8 +222,71 @@ before being used by the game.
 - Rendering does not control game logic.
 - I/O handles external data and validation.
 - Circular dependencies must be avoided.
+
 ## Game Flow
 
+### 1. Application Startup
+
+- Read command-line arguments.
+- Load and validate the configuration.
+- Load saved highscores.
+- Initialize the graphical interface.
+- Display the main menu.
+
+### 2. Main Menu
+
+The player can:
+
+- Start a new game.
+- View highscores.
+- View instructions.
+- Exit the application.
+
+### 3. Game Initialization
+
+- Initialize the score and lives.
+- Load the first level.
+- Generate the maze using the assigned package.
+- Place the player, ghosts, and pacgums.
+- Start the level timer.
+
+### 4. Gameplay
+
+- Process player input.
+- Update player and ghost movements.
+- Check collisions.
+- Process pacgum collection.
+- Update score and power-up effects.
+- Update the remaining time.
+- Render the game and HUD.
+- Check level completion and defeat conditions.
+
+### 5. Pause
+
+- Suspend gameplay and timers.
+- Allow the player to resume the game.
+- Allow the player to return to the main menu.
+
+### 6. Level Progression
+
+- Complete the level when all pacgums are collected.
+- Preserve the current score and remaining lives.
+- Load the next level.
+- Reset level-specific states and timers.
+
+### 7. Game Completion
+
+- Display the victory screen after completing all levels.
+- Display the game-over screen when no lives remain.
+- Display the final score.
+- Request the player's name.
+- Update and save highscores.
+- Return to the main menu.
+
+### 8. Application Shutdown
+
+- Release graphical resources.
+- Close the application safely.
 ## Game Mechanics
 
 ## Game Scenarios
