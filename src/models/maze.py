@@ -42,3 +42,7 @@ class Maze:
             return False
 
         return not self.has_wall(x, y, direction)
+
+    def get_accessible_neighbors(
+        self, x: int, y: int
+    ) -> list[tuple[int, int]]:
