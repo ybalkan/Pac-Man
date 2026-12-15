@@ -40,7 +40,67 @@ after applying corrections.
 - [ ] `--/--/---- - --:--` Complete README.
 - [ ] `--/--/---- - --:--` Project management documentation.
 
+
 ## Test Scenarios
+
+### Maze and Levels
+
+- [ ] `--/--/---- - --:--` Maze generation works with PERFECT disabled.
+- [ ] `--/--/---- - --:--` First level uses a fixed seed.
+- [ ] `--/--/---- - --:--` Subsequent levels use random seeds.
+- [ ] `--/--/---- - --:--` Player spawns at the center.
+- [ ] `--/--/---- - --:--` Four ghosts spawn at the corners.
+- [ ] `--/--/---- - --:--` Pacgums and super-pacgums are placed correctly.
+
+### Player
+
+- [ ] `--/--/---- - --:--` Arrow keys and WASD controls work.
+- [ ] `--/--/---- - --:--` Player cannot move through walls.
+- [ ] `--/--/---- - --:--` Ghost collision removes one life.
+- [ ] `--/--/---- - --:--` Player respawns after losing a life.
+
+### Ghost AI
+
+- [ ] `--/--/---- - --:--` BFS finds valid shortest paths.
+- [ ] `--/--/---- - --:--` Ghosts move autonomously.
+- [ ] `--/--/---- - --:--` Ghosts respect maze walls.
+- [ ] `--/--/---- - --:--` Ghosts chase the player normally.
+- [ ] `--/--/---- - --:--` Edible ghosts flee from the player.
+- [ ] `--/--/---- - --:--` Eaten ghosts respawn after a delay.
+
+### Pacgums and Scoring
+
+- [ ] `--/--/---- - --:--` Collected pacgums disappear.
+- [ ] `--/--/---- - --:--` Pacgums increase the score.
+- [ ] `--/--/---- - --:--` Super-pacgums activate temporary power-ups.
+- [ ] `--/--/---- - --:--` Eating an edible ghost increases the score.
+- [ ] `--/--/---- - --:--` Score never decreases.
+
+### Game Progression
+
+- [ ] `--/--/---- - --:--` Collecting all pacgums completes the level.
+- [ ] `--/--/---- - --:--` Score and lives carry over between levels.
+- [ ] `--/--/---- - --:--` Level timer works correctly.
+- [ ] `--/--/---- - --:--` Pause and resume work correctly.
+- [ ] `--/--/---- - --:--` Losing all lives triggers game over.
+- [ ] `--/--/---- - --:--` Completing all levels triggers victory.
+- [ ] `--/--/---- - --:--` Cheat mode functions correctly.
+
+### User Interface
+
+- [ ] `--/--/---- - --:--` Main menu options work correctly.
+- [ ] `--/--/---- - --:--` HUD displays score, lives, level, and time.
+- [ ] `--/--/---- - --:--` Instructions and highscores are accessible.
+- [ ] `--/--/---- - --:--` Victory and game-over screens display correctly.
+- [ ] `--/--/---- - --:--` Player name input works correctly.
+- [ ] `--/--/---- - --:--` Returning to the main menu works correctly.
+
+### Highscores
+
+- [ ] `--/--/---- - --:--` Final score is saved correctly.
+- [ ] `--/--/---- - --:--` Highscores are sorted in descending order.
+- [ ] `--/--/---- - --:--` Only the top 10 scores are retained.
+- [ ] `--/--/---- - --:--` Highscores persist after restarting the game.
 
 ## Edge Cases
 
