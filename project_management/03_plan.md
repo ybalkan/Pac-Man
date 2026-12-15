@@ -140,6 +140,54 @@ workload and development progress.
 
 ## Timeline
 
+**Planned Duration:** 7 days
+
+### Day 1 — December 15
+
+- Complete project planning.
+- Prepare the development environment.
+- Install and test dependencies.
+- Agree on module interfaces.
+
+### Day 2 — December 16
+
+- Yusuf: Configuration and core models.
+- Kerem: Game engine and basic rendering.
+
+### Day 3 — December 17
+
+- Yusuf: Maze model and BFS pathfinding.
+- Kerem: Level management, movement, and collisions.
+
+### Day 4 — December 18
+
+- Yusuf: Ghost behavior and highscore management.
+- Kerem: Scoring, power-ups, and level progression.
+
+### Day 5 — December 19
+
+- Yusuf: Core system and AI improvements.
+- Kerem: Menus, HUD, and cheat mode.
+- Shared: Complete component integration.
+
+### Day 6 — December 20
+
+- Complete gameplay testing.
+- Fix bugs and edge cases.
+- Verify subject compliance.
+- Run linting and type checks.
+- Package and test the application.
+
+### Day 7 — December 21
+
+- Complete packaging and deployment.
+- Perform final acceptance tests.
+- Finalize documentation.
+- Prepare for peer review.
+- Submit the project.
+
+The timeline may be adjusted according to development
+progress, technical issues, and team availability.
 ## Progress
 
 ## Risks and Problems
