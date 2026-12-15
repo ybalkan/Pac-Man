@@ -32,3 +32,6 @@ class Player:
 
     def respawn(self) -> None:
         """Reset the player to the spawn position."""
+        self.x = self.spawn_x
+        self.y = self.spawn_y
+        self.direction = None
