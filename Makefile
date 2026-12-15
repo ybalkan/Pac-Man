@@ -1,17 +1,19 @@
-PYTHON := .venv/bin/python
+VENV := $(or $(PACMAN_VENV),.venv)
+PYTHON := $(VENV)/bin/python
 CONFIG ?= config.json
 
 .PHONY: install run debug clean lint lint-strict
 
 install:
-	uv venv --python python3 .venv
-	uv pip install --python $(PYTHON) -r requirements.txt
+	mkdir -p "$(dir $(VENV))"
+	test -x "$(PYTHON)" || uv venv --python python3 "$(VENV)"
+	uv pip install --python "$(PYTHON)" -r requirements.txt
 
 run:
-	$(PYTHON) pac-man.py "$(CONFIG)"
+	"$(PYTHON)" pac-man.py "$(CONFIG)"
 
 debug:
-	$(PYTHON) -m pdb pac-man.py "$(CONFIG)"
+	"$(PYTHON)" -m pdb pac-man.py "$(CONFIG)"
 
 clean:
 	find . -path './.venv' -prune -o -type d -name '__pycache__' -exec rm -rf {} +
@@ -19,10 +21,9 @@ clean:
 	rm -rf .mypy_cache .pytest_cache .ruff_cache
 
 lint:
-	$(PYTHON) -m flake8 .
-	$(PYTHON) -m mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
+	"$(PYTHON)" -m flake8 .
+	"$(PYTHON)" -m mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
 
 lint-strict:
-	$(PYTHON) -m flake8 .
-	$(PYTHON) -m mypy . --strict
-
+	"$(PYTHON)" -m flake8 .
+	"$(PYTHON)" -m mypy . --strict
