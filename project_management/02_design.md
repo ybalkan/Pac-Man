@@ -1,31 +1,25 @@
+
 # Design
 
-## Fundamental Architectural Differences
+## Project Overview
 
-### A-Maze-ing
+Pac-Man is a real-time, interactive game developed using
+a modular and object-oriented architecture.
 
-A-Maze-ing is an algorithm-oriented project focused on
-maze generation, solving, and visualization.
+Unlike A-Maze-ing, where the maze is the final output,
+Pac-Man uses the generated maze as an input to the game system.
 
-### Pac-Man
-
-Pac-Man is a real-time, interactive, and modular game
-that uses an external maze generation package.
-
-### Key Difference
-
-In A-Maze-ing, the maze is the output of the system.
-In Pac-Man, the maze is an input to the game system.
-
-- **A-Maze-ing:** Configuration → Maze → Visualization
-- **Pac-Man:** Configuration → Maze → Game Engine → Gameplay
+The architecture focuses on simplicity, readability,
+maintainability, and subject compliance.
 
 ## Technical Decisions
 
 - **Language:** Python 3.10+
 - **Architecture:** Modular and object-oriented
 - **Graphical Library:** Pygame
-- **Maze Generation:** External A-Maze-ing package
+- **Data Validation:** Pydantic
+- **Runtime Models:** Python classes and dataclasses
+- **Maze Generation:** Assigned external A-Maze-ing package
 - **Maze Representation:** 2D list
 - **Movement System:** Grid-based movement
 - **Ghost Pathfinding:** BFS
@@ -36,10 +30,8 @@ In Pac-Man, the maze is an input to the game system.
 - **Packaging:** PyInstaller
 - **Deployment:** Itch.io
 
-The project follows a minimal architecture focused on
-simplicity, readability, maintainability, and subject compliance.
-
-Technical choices are subject to compatibility testing.
+Technical choices are subject to compatibility testing
+and may be adjusted during implementation.
 
 ## Project Structure
 
@@ -94,66 +86,71 @@ Pac-Man/
 └── README.md
 ```
 
-The project follows a modular and object-oriented architecture
-organized into five main components:
-
-- **Models:** Game entities and shared data structures.
-- **Game:** Game loop, levels, collisions, and scoring.
-- **AI:** Ghost pathfinding.
-- **Rendering:** Game graphics, menus, and HUD.
-- **I/O:** Configuration and persistent highscore management.
-
-Each module has a clear responsibility. The architecture
-avoids unnecessary complexity while maintaining separation
-of concerns, readability, and maintainability.
-
-The external maze generation package is stored in `packages/`
+The assigned maze generation package is stored in `packages/`
 and used without modification.
 
-The packaging structure is subject to compatibility testing.
-
-
-## File Responsibilities
+## Module Design
 
 ### Entry Point
 
 - `pac-man.py`: Handles command-line arguments, loads
-  configuration, initializes the game, and starts execution.
+  configuration, initializes the application, and starts
+  the game engine.
 
 ### Models
 
-- `player.py`: Manages player position, direction,
-  movement, and lives.
+Represents game entities and shared data structures.
 
-- `ghost.py`: Manages ghost position, movement,
-  BFS pathfinding, edible state, and respawning.
+- `direction.py`: Defines movement directions, coordinate
+  changes, and opposite directions.
+- `player.py`: Manages player position, direction,
+  movement, lives, and respawning.
+- `ghost.py`: Manages ghost position, movement, behavior,
+  edible states, and respawning.
+- `maze.py`: Represents the maze, walls, boundaries,
+  and accessible neighboring cells.
 
 ### Game
 
-- `engine.py`: Manages the game loop, game states,
-  levels, score, timer, power-ups, and cheat mode.
+Manages game rules, progression, and runtime behavior.
 
-- `maze.py`: Loads the external maze generator, manages
-  maze structure, walls, spawn positions, and pacgums.
+- `engine.py`: Coordinates the game loop, game states,
+  pause, power-up effects, cheat mode, victory, and defeat.
+- `level.py`: Integrates the external maze generator,
+  initializes levels, determines spawn positions,
+  manages pacgums, and tracks the level timer.
+- `collision.py`: Detects blocked movements,
+  player-ghost collisions, and pacgum collection.
+- `score.py`: Calculates and maintains the game score.
 
-- `collision.py`: Checks wall collisions, player-ghost
-  collisions, and pacgum collection.
+### AI
+
+Manages pathfinding for autonomous ghost movement.
+
+- `pathfinding.py`: Calculates accessible and shortest
+  paths using BFS and handles unreachable destinations.
 
 ### Rendering
 
-- `renderer.py`: Manages the graphical window, keyboard
-  input, maze rendering, characters, and HUD.
+Manages the graphical interface and user interaction.
 
-- `menu.py`: Manages the main menu, instructions,
-  highscores, pause, victory, game-over, and name input screens.
+- `renderer.py`: Initializes the graphical window,
+  receives input events, renders game entities,
+  updates the display, and releases graphical resources.
+- `menu.py`: Manages main menu, instructions, highscores,
+  pause, victory, game-over, and player name input screens.
+- `hud.py`: Displays score, remaining lives,
+  current level, and remaining time.
 
 ### I/O
 
-- `config.py`: Reads JSON configuration, ignores comment
-  lines, validates values, and applies safe defaults.
+Manages external data and persistent storage.
 
+- `config.py`: Reads JSON configuration, ignores supported
+  comment lines, validates values using Pydantic,
+  and applies safe defaults.
 - `highscore.py`: Loads, validates, sorts, and saves
-  the top 10 highscores.
+  the top 10 highscores using Pydantic and JSON.
 
 ### Project Files
 
@@ -167,133 +164,64 @@ The packaging structure is subject to compatibility testing.
 
 ## Module Relationships
 
-### Entry Point
+- The entry point initializes the game engine.
+- The game engine coordinates all game components.
+- The level module uses the assigned maze generator.
+- Models provide data for game logic, AI, and rendering.
+- Ghost behavior uses pathfinding and maze information.
+- Collision detection uses maze and entity positions.
+- Rendering displays game state and forwards user input.
+- I/O modules handle configuration and highscore data.
 
-The entry point loads the configuration, initializes
-the game, and starts the application.
+### Design Principles
 
-### Models
-
-Models represent game entities and shared data structures.
-
-They provide the information required by game logic,
-pathfinding, and rendering without depending on
-the graphical library.
-
-### Game
-
-The game engine coordinates all game components.
-
-It manages player and ghost interactions, level progression,
-collisions, scoring, and game states.
-
-The level module uses the assigned maze generation package
-to prepare playable levels.
-
-### AI
-
-The AI module uses maze information to calculate
-accessible paths.
-
-Ghosts use these paths to make movement decisions.
-
-### Rendering
-
-The rendering modules receive game state information
-and display it to the player.
-
-User input is forwarded to the game engine.
-
-Rendering modules do not modify game rules or
-calculate game outcomes.
-
-### I/O
-
-The I/O modules manage configuration and highscore data.
-
-Pydantic ensures that external data is validated
-before being used by the game.
-
-### Dependency Principles
-
-- The game engine coordinates the application.
-- Models remain independent of rendering and I/O.
-- AI depends on maze information.
-- Rendering does not control game logic.
-- I/O handles external data and validation.
-- Circular dependencies must be avoided.
+- Each module has a clear responsibility.
+- Game logic remains independent of rendering.
+- Models remain independent of graphical libraries.
+- Rendering does not determine game outcomes.
+- Circular dependencies and duplicated logic are avoided.
+- Class names, function names, and interfaces are
+  determined during implementation.
 
 ## Game Flow
 
-### 1. Application Startup
+1. Load configuration and highscores.
+2. Initialize the graphical interface.
+3. Display the main menu.
+4. Start a new game and initialize the first level.
+5. Run the game loop.
+6. Progress through levels until victory or defeat.
+7. Display the final score and request the player's name.
+8. Save highscores and return to the main menu.
+9. Release resources when the application exits.
 
-- Read command-line arguments.
-- Load and validate the configuration.
-- Load saved highscores.
-- Initialize the graphical interface.
-- Display the main menu.
+### Game Loop
 
-### 2. Main Menu
-
-The player can:
-
-- Start a new game.
-- View highscores.
-- View instructions.
-- Exit the application.
-
-### 3. Game Initialization
-
-- Initialize the score and lives.
-- Load the first level.
-- Generate the maze using the assigned package.
-- Place the player, ghosts, and pacgums.
-- Start the level timer.
-
-### 4. Gameplay
-
-- Process player input.
+- Process user input.
 - Update player and ghost movements.
-- Check collisions.
-- Process pacgum collection.
-- Update score and power-up effects.
-- Update the remaining time.
-- Render the game and HUD.
-- Check level completion and defeat conditions.
+- Detect and process collisions.
+- Process pacgum collection and scoring.
+- Update timers and power-up effects.
+- Check level completion and game-ending conditions.
+- Render the current game state and HUD.
 
-### 5. Pause
+### Game States
 
-- Suspend gameplay and timers.
-- Allow the player to resume the game.
-- Allow the player to return to the main menu.
-
-### 6. Level Progression
-
-- Complete the level when all pacgums are collected.
-- Preserve the current score and remaining lives.
-- Load the next level.
-- Reset level-specific states and timers.
-
-### 7. Game Completion
-
-- Display the victory screen after completing all levels.
-- Display the game-over screen when no lives remain.
-- Display the final score.
-- Request the player's name.
-- Update and save highscores.
-- Return to the main menu.
-
-### 8. Application Shutdown
-
-- Release graphical resources.
-- Close the application safely.
+- Main Menu
+- Highscores
+- Instructions
+- Playing
+- Paused
+- Game Over
+- Victory
 
 ## Game Mechanics
 
-### Maze and Level Structure
+### Maze and Levels
 
 - The game contains at least 10 levels.
-- Mazes are generated using the assigned external package.
+- Mazes are generated using the assigned package.
+- The PERFECT parameter is set to False.
 - The first level uses a fixed seed.
 - Subsequent levels use randomly generated mazes.
 - The player starts in the center of the maze.
@@ -301,11 +229,11 @@ The player can:
 
 ### Player
 
-- Moves in four directions using keyboard controls.
+- Moves in four directions using arrow keys or WASD.
 - Moves only through accessible corridors.
 - Starts with three lives by default.
 - Loses a life when touching a non-edible ghost.
-- Respawns in the center after losing a life.
+- Respawns in the center if lives remain.
 - Loses the game when no lives remain.
 
 ### Ghosts
@@ -316,35 +244,30 @@ The player can:
 - Temporarily disappear when eaten.
 - Respawn at their original corners after a delay.
 
-### Pacgums and Power-ups
+### Pacgums and Scoring
 
 - Regular pacgums are placed in most corridors.
 - Super-pacgums are placed in the four corners.
 - Collected pacgums are removed from the maze.
 - Super-pacgums temporarily make ghosts edible.
 - Ghosts return to their normal state when the effect expires.
-
-### Scoring
-
-- Regular pacgums increase the score.
-- Super-pacgums provide additional points.
-- Eating edible ghosts provides additional points.
+- Collecting pacgums and eating edible ghosts increases the score.
 - Point values are defined in the configuration.
 - The score never decreases.
 
 ### Level Progression
 
 - Each level has a time limit.
-- Collecting all pacgums completes the level.
+- Collecting all pacgums completes the current level.
 - Score and remaining lives are preserved between levels.
 - Level-specific states are reset when a new level begins.
 - Completing all levels results in victory.
 
 ### Pause
 
-- Player and ghost movements are suspended.
-- Level and power-up timers are suspended.
-- Gameplay continues from the previous state when resumed.
+- Gameplay and gameplay-related timers are suspended.
+- The player can resume from the previous state
+  or return to the main menu.
 
 ### Cheat Mode
 
@@ -358,97 +281,50 @@ Proposed features:
 - Extra lives.
 - Increased player speed.
 
-### Pending Decisions
+## Data Flow
+
+### Configuration
+
+JSON configuration is read and validated using Pydantic.
+Missing or invalid values are handled explicitly with safe
+defaults before the configuration is passed to the game engine.
+
+### Maze
+
+Level settings are passed to the assigned maze generator.
+The generated data is converted into the internal maze model
+and shared with game logic, pathfinding, and rendering.
+
+### Runtime
+
+The game engine coordinates player input, entity movement,
+collisions, scoring, timers, and game states.
+
+Regular Python classes and dataclasses represent frequently
+updated runtime data without unnecessary validation overhead.
+
+Rendering receives the current game state for display.
+
+### Highscores
+
+Highscores are loaded at application startup.
+
+When the game ends, the player's name and final score
+are validated using Pydantic. The top 10 records are
+maintained and saved to JSON.
+
+Missing or invalid highscore files are handled gracefully.
+
+## Pending Decisions
+
+The following details will be finalized during development:
 
 - Timeout behavior.
 - Player and ghost movement speeds.
 - Power-up duration.
 - Ghost respawn delay.
 - Ghost behavior variations.
-- Cheat activation controls.
-
-## Game Scenarios
-
-### Scenario 1: Starting a New Game
-
-- The player selects Start Game.
-- The score is initialized to zero.
-- The player receives the configured number of lives.
-- The first level is generated.
-- Gameplay begins.
-
-### Scenario 2: Movement and Walls
-
-- The player attempts to move in a direction.
-- If the corridor is accessible, movement is allowed.
-- If a wall blocks the direction, movement is prevented.
-
-### Scenario 3: Collecting a Pacgum
-
-- The player reaches a cell containing a pacgum.
-- The pacgum is removed.
-- The score increases.
-
-### Scenario 4: Collecting a Super-Pacgum
-
-- The player collects a super-pacgum.
-- The score increases.
-- Ghosts become temporarily edible.
-- Ghosts move away from the player.
-- The effect expires after a defined duration.
-
-### Scenario 5: Collision with a Normal Ghost
-
-- The player touches a non-edible ghost.
-- The player loses one life.
-- If lives remain, the player respawns in the center.
-- Otherwise, the game ends.
-
-### Scenario 6: Collision with an Edible Ghost
-
-- The player touches an edible ghost.
-- The score increases.
-- The ghost temporarily disappears.
-- The ghost respawns at its original corner after a delay.
-
-### Scenario 7: Level Completion
-
-- The player collects all remaining pacgums.
-- The current level is completed.
-- Score and remaining lives are preserved.
-- The next level begins.
-
-### Scenario 8: Level Timeout
-
-- The level timer reaches zero.
-- The configured timeout behavior is applied.
-
-The exact timeout behavior remains to be decided.
-
-### Scenario 9: Pause and Resume
-
-- The player pauses the game.
-- Gameplay and timers are suspended.
-- The player resumes the game or returns to the main menu.
-
-### Scenario 10: Victory
-
-- The player completes all levels.
-- The victory screen displays the final score.
-- The player enters a name.
-- The highscore records are updated.
-- The main menu is displayed.
-
-### Scenario 11: Game Over
-
-- The player loses all remaining lives.
-- The game-over screen displays the final score.
-- The player enters a name.
-- The highscore records are updated.
-- The main menu is displayed.
-
-### Scenario 12: Cheat Mode
-
-- Cheat mode is activated.
-- The reviewer uses the available cheat features.
-- Specific game mechanics can be tested more easily.
+- Cheat mode features and activation controls.
+- Maze generator integration details.
+- Graphical library compatibility.
+- Packaging and deployment compatibility.
