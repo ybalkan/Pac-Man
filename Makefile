@@ -1,7 +1,7 @@
 PYTHON := .venv/bin/python
 CONFIG ?= config.json
 
-.PHONY: install run debug clean
+.PHONY: install run debug clean lint
 
 install:
 	uv venv --python python3 .venv
@@ -18,3 +18,6 @@ clean:
 	find . -path './.venv' -prune -o -type f -name '*.pyc' -exec rm -f {} +
 	rm -rf .mypy_cache .pytest_cache .ruff_cache
 
+lint:
+	$(PYTHON) -m flake8 .
+	$(PYTHON) -m mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
