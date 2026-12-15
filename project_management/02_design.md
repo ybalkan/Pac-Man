@@ -58,19 +58,27 @@ Pac-Man/
 │   │
 │   ├── models/
 │   │   ├── __init__.py
+│   │   ├── direction.py
 │   │   ├── player.py
-│   │   └── ghost.py
+│   │   ├── ghost.py
+│   │   └── maze.py
 │   │
 │   ├── game/
 │   │   ├── __init__.py
 │   │   ├── engine.py
-│   │   ├── maze.py
-│   │   └── collision.py
+│   │   ├── level.py
+│   │   ├── collision.py
+│   │   └── score.py
+│   │
+│   ├── ai/
+│   │   ├── __init__.py
+│   │   └── pathfinding.py
 │   │
 │   ├── rendering/
 │   │   ├── __init__.py
 │   │   ├── renderer.py
-│   │   └── menu.py
+│   │   ├── menu.py
+│   │   └── hud.py
 │   │
 │   └── io/
 │       ├── __init__.py
@@ -86,20 +94,24 @@ Pac-Man/
 └── README.md
 ```
 
-The project follows a minimal, modular, and object-oriented
-architecture organized into four main components:
+The project follows a modular and object-oriented architecture
+organized into five main components:
 
-- **Models:** Player and ghost entities.
-- **Game:** Game logic, maze management, and collisions.
-- **Rendering:** Graphical interface and menus.
+- **Models:** Game entities and shared data structures.
+- **Game:** Game loop, levels, collisions, and scoring.
+- **AI:** Ghost pathfinding.
+- **Rendering:** Game graphics, menus, and HUD.
 - **I/O:** Configuration and persistent highscore management.
 
-Game logic remains independent of the graphical library.
+Each module has a clear responsibility. The architecture
+avoids unnecessary complexity while maintaining separation
+of concerns, readability, and maintainability.
 
 The external maze generation package is stored in `packages/`
 and used without modification.
 
 The packaging structure is subject to compatibility testing.
+
 
 ## File Responsibilities
 
