@@ -303,6 +303,33 @@ The packaging structure is subject to compatibility testing.
 - Implementation details may evolve without changing the
   overall architecture.
 
+### Data Modeling and Validation
+
+Pydantic is used for structured data modeling and validation.
+
+#### Configuration
+
+- Define configuration data models.
+- Validate field types and value ranges.
+- Provide safe default values.
+- Validate level configurations.
+- Handle invalid configuration values gracefully.
+
+#### Highscores
+
+- Define highscore data models.
+- Validate player names and scores.
+- Ensure consistent data structures.
+- Support JSON serialization and deserialization.
+
+#### Runtime Models
+
+Regular Python classes and dataclasses are used for
+runtime game entities and frequently updated game states.
+
+Pydantic is primarily used at data input and output boundaries
+to avoid unnecessary validation during the game loop.
+
 ## Game Flow
 
 ## Game Mechanics
