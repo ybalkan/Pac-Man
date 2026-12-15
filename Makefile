@@ -1,7 +1,7 @@
 PYTHON := .venv/bin/python
 CONFIG ?= config.json
 
-.PHONY: install run debug clean lint
+.PHONY: install run debug clean lint lint-strict
 
 install:
 	uv venv --python python3 .venv
@@ -21,3 +21,8 @@ clean:
 lint:
 	$(PYTHON) -m flake8 .
 	$(PYTHON) -m mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
+
+lint-strict:
+	$(PYTHON) -m flake8 .
+	$(PYTHON) -m mypy . --strict
+
