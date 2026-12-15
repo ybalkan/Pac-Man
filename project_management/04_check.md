@@ -131,6 +131,37 @@ after applying corrections.
 
 ## Error Handling
 
+### Configuration
+
+- [ ] `--/--/---- - --:--` Missing command-line argument is handled.
+- [ ] `--/--/---- - --:--` Extra command-line arguments are rejected.
+- [ ] `--/--/---- - --:--` Missing configuration file is handled.
+- [ ] `--/--/---- - --:--` Invalid JSON syntax is handled.
+- [ ] `--/--/---- - --:--` Configuration comments are supported.
+- [ ] `--/--/---- - --:--` Missing values use safe defaults.
+- [ ] `--/--/---- - --:--` Invalid values are corrected or replaced.
+- [ ] `--/--/---- - --:--` Unknown configuration keys are ignored.
+
+### Maze Generator
+
+- [ ] `--/--/---- - --:--` Maze generation failure is handled.
+- [ ] `--/--/---- - --:--` Invalid maze output is handled.
+
+### Highscores
+
+- [ ] `--/--/---- - --:--` Missing highscore file is handled.
+- [ ] `--/--/---- - --:--` Corrupted highscore file is handled.
+- [ ] `--/--/---- - --:--` Invalid names and scores are handled.
+- [ ] `--/--/---- - --:--` File permission errors are handled.
+
+### Application
+
+- [ ] `--/--/---- - --:--` Graphical initialization failure is handled.
+- [ ] `--/--/---- - --:--` Missing assets are handled.
+- [ ] `--/--/---- - --:--` Error messages are clear and informative.
+- [ ] `--/--/---- - --:--` No unhandled exceptions or tracebacks occur.
+- [ ] `--/--/---- - --:--` Resources are released correctly on exit.
+
 ## Bugs and Fixes
 
 ## Final Checklist
