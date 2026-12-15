@@ -29,3 +29,8 @@ class Maze:
     def has_wall(self, x: int, y: int, direction: Direction) -> bool:
         """Check whether a cell has a wall in the given direction."""
         return bool(self.get_cell(x, y) & direction.value)
+
+    def can_move(self, x: int, y: int, direction: Direction) -> bool:
+        """Check whether movement in the given direction is possible."""
+        if not self.in_bounds(x, y):
+            return False
