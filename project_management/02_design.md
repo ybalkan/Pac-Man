@@ -165,171 +165,63 @@ The packaging structure is subject to compatibility testing.
 - `.gitignore`: Excludes generated and temporary files.
 - `README.md`: Project documentation and usage instructions.
 
-## Module Design
+## Module Relationships
 
 ### Entry Point
 
-#### pac-man.py
-
-- Handle command-line arguments.
-- Load the game configuration.
-- Initialize and start the application.
-- Handle application shutdown.
+The entry point loads the configuration, initializes
+the game, and starts the application.
 
 ### Models
 
-#### direction.py
+Models represent game entities and shared data structures.
 
-- Define the four movement directions.
-- Manage coordinate changes for each direction.
-- Provide opposite direction information.
-
-#### player.py
-
-- Store player position and direction.
-- Manage player movement.
-- Track remaining lives.
-- Handle position reset after losing a life.
-
-#### ghost.py
-
-- Store ghost position, direction, and state.
-- Manage chasing and fleeing behaviors.
-- Handle edible states.
-- Manage respawning after being eaten.
-
-#### maze.py
-
-- Represent the maze structure.
-- Manage cell and wall information.
-- Check maze boundaries.
-- Provide accessible neighboring cells.
+They provide the information required by game logic,
+pathfinding, and rendering without depending on
+the graphical library.
 
 ### Game
 
-#### engine.py
+The game engine coordinates all game components.
 
-- Manage the main game loop.
-- Coordinate game components.
-- Manage game states and level transitions.
-- Handle pause and resume operations.
-- Manage power-up effects and cheat mode.
-- Handle victory and defeat conditions.
+It manages player and ghost interactions, level progression,
+collisions, scoring, and game states.
 
-#### level.py
-
-- Integrate the assigned maze generation package.
-- Initialize each level.
-- Determine player and ghost spawn positions.
-- Manage regular and super pacgum placement.
-- Track remaining pacgums.
-- Manage the level timer.
-- Determine level completion and timeout.
-
-#### collision.py
-
-- Check movement against maze walls.
-- Detect collisions between players and ghosts.
-- Detect pacgum collection.
-
-#### score.py
-
-- Track the current game score.
-- Calculate points for regular pacgums.
-- Calculate points for super pacgums.
-- Calculate points for edible ghosts.
-- Preserve the score across levels.
+The level module uses the assigned maze generation package
+to prepare playable levels.
 
 ### AI
 
-#### pathfinding.py
+The AI module uses maze information to calculate
+accessible paths.
 
-- Find accessible paths through the maze.
-- Calculate shortest paths using BFS.
-- Support ghost movement decisions.
-- Handle unreachable destinations.
+Ghosts use these paths to make movement decisions.
 
 ### Rendering
 
-#### renderer.py
+The rendering modules receive game state information
+and display it to the player.
 
-- Initialize the graphical window.
-- Process keyboard and window events.
-- Render the maze, player, ghosts, and pacgums.
-- Update the graphical display.
-- Release graphical resources.
+User input is forwarded to the game engine.
 
-#### menu.py
-
-- Display the main menu.
-- Display highscores and instructions.
-- Display the pause menu.
-- Display victory and game-over screens.
-- Handle menu interactions and player name input.
-
-#### hud.py
-
-- Display the current score.
-- Display remaining lives.
-- Display the current level.
-- Display the remaining time.
+Rendering modules do not modify game rules or
+calculate game outcomes.
 
 ### I/O
 
-#### config.py
+The I/O modules manage configuration and highscore data.
 
-- Read JSON configuration files.
-- Ignore supported comment lines.
-- Validate configuration values.
-- Apply safe default values.
-- Handle configuration errors.
+Pydantic ensures that external data is validated
+before being used by the game.
 
-#### highscore.py
+### Dependency Principles
 
-- Load existing highscore records.
-- Validate player names and scores.
-- Sort and maintain the top 10 highscores.
-- Save highscore records.
-- Handle missing or invalid highscore files.
-
-### Design Principles
-
-- Each module has a clear responsibility.
-- Game logic remains independent of rendering.
-- Modules avoid duplicated logic.
-- The assigned maze generation package remains unmodified.
-- Class names, function names, and interfaces are determined
-  during implementation.
-- Implementation details may evolve without changing the
-  overall architecture.
-
-### Data Modeling and Validation
-
-Pydantic is used for structured data modeling and validation.
-
-#### Configuration
-
-- Define configuration data models.
-- Validate field types and value ranges.
-- Provide safe default values.
-- Validate level configurations.
-- Handle invalid configuration values gracefully.
-
-#### Highscores
-
-- Define highscore data models.
-- Validate player names and scores.
-- Ensure consistent data structures.
-- Support JSON serialization and deserialization.
-
-#### Runtime Models
-
-Regular Python classes and dataclasses are used for
-runtime game entities and frequently updated game states.
-
-Pydantic is primarily used at data input and output boundaries
-to avoid unnecessary validation during the game loop.
-
+- The game engine coordinates the application.
+- Models remain independent of rendering and I/O.
+- AI depends on maze information.
+- Rendering does not control game logic.
+- I/O handles external data and validation.
+- Circular dependencies must be avoided.
 ## Game Flow
 
 ## Game Mechanics
