@@ -4,45 +4,13 @@
 
 ### A-Maze-ing
 
-A-Maze-ing is an algorithm-oriented project focused on maze
-generation, solving, and visualization.
-
-```text
-       Configuration
-             │
-             ▼
-       Maze Generator
-             │
-             ▼
-        Maze Solver
-             │
-             ▼
-       Visualization
-```
+A-Maze-ing is an algorithm-oriented project focused on
+maze generation, solving, and visualization.
 
 ### Pac-Man
 
-Pac-Man is a game development project focused on building
-a real-time, interactive, and modular game using an external
-maze generation package.
-
-```text
-                  JSON Configuration
-                          │
-                          ▼
-              External A-Maze-ing Package
-                          │
-                          ▼
-                     Game Engine
-                          │
-        ┌───────────┬─────┴─────┬───────────┐
-        ▼           ▼           ▼           ▼
-      Player     Ghost AI   Collision    Scoring
-        │           │           │           │
-        └───────────┴─────┬─────┴───────────┘
-                          ▼
-              Graphical User Interface
-```
+Pac-Man is a real-time, interactive, and modular game
+that uses an external maze generation package.
 
 ### Key Difference
 
