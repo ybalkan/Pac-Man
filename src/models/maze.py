@@ -46,3 +46,11 @@ class Maze:
     def get_accessible_neighbors(
         self, x: int, y: int
     ) -> list[tuple[int, int]]:
+        """Return all accessible neighboring positions."""
+        neighbors = []
+
+        for direction in Direction:
+            if self.can_move(x, y, direction):
+                neighbors.append((x + direction.dx, y + direction.dy))
+
+        return neighbors
