@@ -103,6 +103,56 @@ The packaging structure is subject to compatibility testing.
 
 ## File Responsibilities
 
+### Entry Point
+
+- `pac-man.py`: Handles command-line arguments, loads
+  configuration, initializes the game, and starts execution.
+
+### Models
+
+- `player.py`: Manages player position, direction,
+  movement, and lives.
+
+- `ghost.py`: Manages ghost position, movement,
+  BFS pathfinding, edible state, and respawning.
+
+### Game
+
+- `engine.py`: Manages the game loop, game states,
+  levels, score, timer, power-ups, and cheat mode.
+
+- `maze.py`: Loads the external maze generator, manages
+  maze structure, walls, spawn positions, and pacgums.
+
+- `collision.py`: Checks wall collisions, player-ghost
+  collisions, and pacgum collection.
+
+### Rendering
+
+- `renderer.py`: Manages the graphical window, keyboard
+  input, maze rendering, characters, and HUD.
+
+- `menu.py`: Manages the main menu, instructions,
+  highscores, pause, victory, game-over, and name input screens.
+
+### I/O
+
+- `config.py`: Reads JSON configuration, ignores comment
+  lines, validates values, and applies safe defaults.
+
+- `highscore.py`: Loads, validates, sorts, and saves
+  the top 10 highscores.
+
+### Project Files
+
+- `config.json`: Default game configuration.
+- `requirements.txt`: Project dependencies.
+- `Makefile`: Installation, execution, debugging,
+  cleaning, and linting commands.
+- `build.spec`: Planned application packaging configuration.
+- `.gitignore`: Excludes generated and temporary files.
+- `README.md`: Project documentation and usage instructions.
+
 ## Classes and Functions
 
 ## Game Flow
