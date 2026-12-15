@@ -1,0 +1,13 @@
+# Game
+pygame
+pydantic>=2,<3
+
+# Maze generation
+./packages/mazegenerator-2.1.0-py3-none-any.whl
+
+# Code quality
+flake8
+mypy
+
+# Packaging
+pyinstaller
