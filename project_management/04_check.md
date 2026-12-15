@@ -1,47 +1,27 @@
+
 # Check
 
-Tests must be marked as completed only after passing.
+Mark tests as completed only after passing.
 Record the actual test date and time.
-Document failed tests in Bugs and Fixes and retest
-after applying corrections.
+Document failures in Bugs and Fixes and retest after corrections.
 
 ## Requirements Checklist
 
-### Technical Requirements
-
 - [ ] `--/--/---- - --:--` Python 3.10 or higher.
 - [ ] `--/--/---- - --:--` Object-oriented and modular architecture.
-- [ ] `--/--/---- - --:--` Compatible graphical library.
-- [ ] `--/--/---- - --:--` JSON configuration support.
+- [ ] `--/--/---- - --:--` Graphical functions have MiniLibX equivalents.
 - [ ] `--/--/---- - --:--` Assigned maze generator used without modification.
-- [ ] `--/--/---- - --:--` Persistent highscore system.
-- [ ] `--/--/---- - --:--` Required Makefile commands.
 - [ ] `--/--/---- - --:--` Type hints and docstrings.
-
-### Game Requirements
-
-- [ ] `--/--/---- - --:--` Playable Pac-Man game.
-- [ ] `--/--/---- - --:--` Four autonomous ghosts.
-- [ ] `--/--/---- - --:--` Pacgums and super-pacgums.
-- [ ] `--/--/---- - --:--` Lives and scoring system.
-- [ ] `--/--/---- - --:--` At least 10 playable levels.
-- [ ] `--/--/---- - --:--` Level time limits.
-- [ ] `--/--/---- - --:--` Pause and resume.
-- [ ] `--/--/---- - --:--` Functional cheat mode.
-- [ ] `--/--/---- - --:--` Complete graphical user interface.
-- [ ] `--/--/---- - --:--` Victory and defeat conditions.
-
-### Delivery Requirements
-
-- [ ] `--/--/---- - --:--` Flake8 and mypy checks passed.
-- [ ] `--/--/---- - --:--` Graceful error handling.
-- [ ] `--/--/---- - --:--` Functional packaged application.
-- [ ] `--/--/---- - --:--` Public platform deployment.
-- [ ] `--/--/---- - --:--` Complete README.
-- [ ] `--/--/---- - --:--` Project management documentation.
-
+- [ ] `--/--/---- - --:--` Required Makefile commands work.
 
 ## Test Scenarios
+
+### Configuration
+
+- [ ] `--/--/---- - --:--` Game accepts exactly one JSON file argument.
+- [ ] `--/--/---- - --:--` Different configuration filenames work.
+- [ ] `--/--/---- - --:--` Lines starting with # are ignored.
+- [ ] `--/--/---- - --:--` Configuration changes affect gameplay correctly.
 
 ### Maze and Levels
 
@@ -50,116 +30,102 @@ after applying corrections.
 - [ ] `--/--/---- - --:--` Subsequent levels use random seeds.
 - [ ] `--/--/---- - --:--` Player spawns at the center.
 - [ ] `--/--/---- - --:--` Four ghosts spawn at the corners.
-- [ ] `--/--/---- - --:--` Pacgums and super-pacgums are placed correctly.
+- [ ] `--/--/---- - --:--` Pacgums appear in most corridors.
+- [ ] `--/--/---- - --:--` Super-pacgums appear in all four corners.
 
 ### Player
 
+- [ ] `--/--/---- - --:--` Four-direction movement works.
 - [ ] `--/--/---- - --:--` Arrow keys and WASD controls work.
-- [ ] `--/--/---- - --:--` Player cannot move through walls.
-- [ ] `--/--/---- - --:--` Ghost collision removes one life.
-- [ ] `--/--/---- - --:--` Player respawns after losing a life.
+- [ ] `--/--/---- - --:--` Player cannot cross walls or maze boundaries.
+- [ ] `--/--/---- - --:--` Player starts with three lives by default.
+- [ ] `--/--/---- - --:--` Normal ghost collision removes one life.
+- [ ] `--/--/---- - --:--` Player respawns at the center after losing a life.
 
 ### Ghost AI
 
 - [ ] `--/--/---- - --:--` BFS finds valid shortest paths.
-- [ ] `--/--/---- - --:--` Ghosts move autonomously.
-- [ ] `--/--/---- - --:--` Ghosts respect maze walls.
-- [ ] `--/--/---- - --:--` Ghosts chase the player normally.
+- [ ] `--/--/---- - --:--` Ghosts move autonomously without crossing walls.
+- [ ] `--/--/---- - --:--` Normal ghosts chase the player.
 - [ ] `--/--/---- - --:--` Edible ghosts flee from the player.
-- [ ] `--/--/---- - --:--` Eaten ghosts respawn after a delay.
+- [ ] `--/--/---- - --:--` Eaten ghosts respawn at their corners after a delay.
 
 ### Pacgums and Scoring
 
 - [ ] `--/--/---- - --:--` Collected pacgums disappear.
-- [ ] `--/--/---- - --:--` Pacgums increase the score.
-- [ ] `--/--/---- - --:--` Super-pacgums activate temporary power-ups.
-- [ ] `--/--/---- - --:--` Eating an edible ghost increases the score.
+- [ ] `--/--/---- - --:--` Pacgums award the configured points.
+- [ ] `--/--/---- - --:--` Super-pacgums award points and activate power-ups.
+- [ ] `--/--/---- - --:--` Eating edible ghosts awards the configured points.
+- [ ] `--/--/---- - --:--` Ghosts return to normal after power-up expiration.
 - [ ] `--/--/---- - --:--` Score never decreases.
 
 ### Game Progression
 
+- [ ] `--/--/---- - --:--` At least 10 playable levels are available.
 - [ ] `--/--/---- - --:--` Collecting all pacgums completes the level.
 - [ ] `--/--/---- - --:--` Score and lives carry over between levels.
-- [ ] `--/--/---- - --:--` Level timer works correctly.
-- [ ] `--/--/---- - --:--` Pause and resume work correctly.
+- [ ] `--/--/---- - --:--` Level timer and timeout behavior work.
+- [ ] `--/--/---- - --:--` Pause and resume preserve the game state.
 - [ ] `--/--/---- - --:--` Losing all lives triggers game over.
 - [ ] `--/--/---- - --:--` Completing all levels triggers victory.
-- [ ] `--/--/---- - --:--` Cheat mode functions correctly.
+- [ ] `--/--/---- - --:--` Cheat mode facilitates gameplay testing.
 
 ### User Interface
 
-- [ ] `--/--/---- - --:--` Main menu options work correctly.
-- [ ] `--/--/---- - --:--` HUD displays score, lives, level, and time.
-- [ ] `--/--/---- - --:--` Instructions and highscores are accessible.
-- [ ] `--/--/---- - --:--` Victory and game-over screens display correctly.
-- [ ] `--/--/---- - --:--` Player name input works correctly.
-- [ ] `--/--/---- - --:--` Returning to the main menu works correctly.
+- [ ] `--/--/---- - --:--` Start Game, View Highscores, Instructions, and Exit work.
+- [ ] `--/--/---- - --:--` HUD always displays score, lives, level, and time.
+- [ ] `--/--/---- - --:--` Pause menu supports resume and return to main menu.
+- [ ] `--/--/---- - --:--` Victory screen displays a congratulatory message.
+- [ ] `--/--/---- - --:--` Victory and game-over screens display the final score.
+- [ ] `--/--/---- - --:--` Player name input works after victory and defeat.
+- [ ] `--/--/---- - --:--` Game returns to the main menu after completion.
 
 ### Highscores
 
-- [ ] `--/--/---- - --:--` Final score is saved correctly.
-- [ ] `--/--/---- - --:--` Highscores are sorted in descending order.
-- [ ] `--/--/---- - --:--` Only the top 10 scores are retained.
+- [ ] `--/--/---- - --:--` Scores load at startup and save at game end.
+- [ ] `--/--/---- - --:--` Top 10 scores are sorted and displayed with names.
 - [ ] `--/--/---- - --:--` Highscores persist after restarting the game.
+- [ ] `--/--/---- - --:--` Names allow only letters, numbers, and spaces.
+- [ ] `--/--/---- - --:--` Names are limited to 10 characters.
+- [ ] `--/--/---- - --:--` Scores accept only non-negative integers.
 
 ## Edge Cases
 
-### Maze and Movement
-
 - [ ] `--/--/---- - --:--` Minimum supported maze size works.
-- [ ] `--/--/---- - --:--` Player cannot move outside maze boundaries.
-- [ ] `--/--/---- - --:--` Simultaneous movement inputs are handled correctly.
-- [ ] `--/--/---- - --:--` Rapid direction changes work correctly.
+- [ ] `--/--/---- - --:--` Simultaneous inputs and rapid direction changes work.
 - [ ] `--/--/---- - --:--` BFS handles unreachable destinations.
-
-### Gameplay
-
-- [ ] `--/--/---- - --:--` Simultaneous ghost collisions are handled correctly.
-- [ ] `--/--/---- - --:--` A pacgum cannot be collected twice.
-- [ ] `--/--/---- - --:--` Multiple super-pacgums are handled correctly.
-- [ ] `--/--/---- - --:--` Power-up expiration works during ghost collisions.
-- [ ] `--/--/---- - --:--` Level completion at the time limit is handled correctly.
-- [ ] `--/--/---- - --:--` Repeated pause and resume do not affect timers.
+- [ ] `--/--/---- - --:--` Simultaneous ghost collisions are handled.
+- [ ] `--/--/---- - --:--` Pacgums cannot be collected twice.
+- [ ] `--/--/---- - --:--` Multiple super-pacgums are handled consistently.
+- [ ] `--/--/---- - --:--` Collisions during power-up expiration are handled.
+- [ ] `--/--/---- - --:--` Level completion at the time limit is handled.
+- [ ] `--/--/---- - --:--` Repeated pause and resume preserve remaining time.
 - [ ] `--/--/---- - --:--` Starting a new game resets the previous game state.
-
-### Highscores
-
-- [ ] `--/--/---- - --:--` Empty highscore list is handled correctly.
-- [ ] `--/--/---- - --:--` Equal scores are handled consistently.
-- [ ] `--/--/---- - --:--` Zero score is accepted.
-- [ ] `--/--/---- - --:--` Player name length limit is enforced.
+- [ ] `--/--/---- - --:--` Empty highscores, equal scores, and zero scores work.
 
 ## Error Handling
 
 ### Configuration
 
-- [ ] `--/--/---- - --:--` Missing command-line argument is handled.
-- [ ] `--/--/---- - --:--` Extra command-line arguments are rejected.
-- [ ] `--/--/---- - --:--` Missing configuration file is handled.
-- [ ] `--/--/---- - --:--` Invalid JSON syntax is handled.
-- [ ] `--/--/---- - --:--` Configuration comments are supported.
-- [ ] `--/--/---- - --:--` Missing values use safe defaults.
-- [ ] `--/--/---- - --:--` Invalid values are corrected or replaced.
+- [ ] `--/--/---- - --:--` Missing or extra arguments are handled.
+- [ ] `--/--/---- - --:--` Missing files and invalid JSON are handled.
+- [ ] `--/--/---- - --:--` Missing or invalid values use safe defaults with warnings.
 - [ ] `--/--/---- - --:--` Unknown configuration keys are ignored.
 
 ### Maze Generator
 
-- [ ] `--/--/---- - --:--` Maze generation failure is handled.
-- [ ] `--/--/---- - --:--` Invalid maze output is handled.
+- [ ] `--/--/---- - --:--` Generator failures and invalid maze outputs are handled.
 
 ### Highscores
 
-- [ ] `--/--/---- - --:--` Missing highscore file is handled.
-- [ ] `--/--/---- - --:--` Corrupted highscore file is handled.
+- [ ] `--/--/---- - --:--` Missing or corrupted highscore files are handled.
 - [ ] `--/--/---- - --:--` Invalid names and scores are handled.
 - [ ] `--/--/---- - --:--` File permission errors are handled.
 
 ### Application
 
-- [ ] `--/--/---- - --:--` Graphical initialization failure is handled.
-- [ ] `--/--/---- - --:--` Missing assets are handled.
-- [ ] `--/--/---- - --:--` Error messages are clear and informative.
-- [ ] `--/--/---- - --:--` No unhandled exceptions or tracebacks occur.
+- [ ] `--/--/---- - --:--` Graphical initialization and asset errors are handled.
+- [ ] `--/--/---- - --:--` Errors produce clear messages without tracebacks.
 - [ ] `--/--/---- - --:--` Resources are released correctly on exit.
 
 ## Bugs and Fixes
@@ -168,46 +134,26 @@ No bugs recorded yet.
 
 ### Bug Report Template
 
-- **ID:** BUG-001
+- **ID:** BUG-XXX
 - **Date:** --/--/---- - --:--
 - **Module:**
-- **Description:**
-- **Expected Behavior:**
-- **Actual Behavior:**
-- **Cause:**
-- **Solution:**
+- **Problem:**
+- **Expected Result:**
+- **Cause and Solution:**
 - **Responsible:**
 - **Status:** Open / In Progress / Fixed / Verified
 
 ## Final Checklist
 
-### Code Quality
-
-- [ ] `--/--/---- - --:--` Flake8 passes without errors.
-- [ ] `--/--/---- - --:--` Mypy passes with required flags.
-- [ ] `--/--/---- - --:--` All required Makefile commands work.
-- [ ] `--/--/---- - --:--` Unnecessary files and debug code are removed.
-
-### Validation
-
-- [ ] `--/--/---- - --:--` All mandatory requirements are satisfied.
-- [ ] `--/--/---- - --:--` All test scenarios pass.
-- [ ] `--/--/---- - --:--` All identified bugs are resolved and verified.
+- [ ] `--/--/---- - --:--` Flake8 and mypy pass with required flags.
+- [ ] `--/--/---- - --:--` All requirements and tests are verified.
+- [ ] `--/--/---- - --:--` Identified bugs are resolved and retested.
 - [ ] `--/--/---- - --:--` Game works after a clean installation.
-
-### Packaging and Deployment
-
-- [ ] `--/--/---- - --:--` Packaging script works correctly.
+- [ ] `--/--/---- - --:--` Root packaging script works correctly.
 - [ ] `--/--/---- - --:--` Packaged game is fully functional.
 - [ ] `--/--/---- - --:--` In-package instructions are included.
-- [ ] `--/--/---- - --:--` Game is available on Itch.io as a free,
-  unlisted or private build.
-
-### Documentation and Submission
-
-- [ ] `--/--/---- - --:--` README contains all required sections.
-- [ ] `--/--/---- - --:--` Project management documents are updated.
-- [ ] `--/--/---- - --:--` Repository contains all required files.
-- [ ] `--/--/---- - --:--` Repository is synchronized with the remote.
+- [ ] `--/--/---- - --:--` Free, unlisted or private Itch.io build is available.
+- [ ] `--/--/---- - --:--` README and project management documents are complete.
+- [ ] `--/--/---- - --:--` Unnecessary files and debug code are removed.
+- [ ] `--/--/---- - --:--` Required files are committed and pushed.
 - [ ] `--/--/---- - --:--` Both members can explain and modify the code.
-- [ ] `--/--/---- - --:--` Project is ready for peer review.
