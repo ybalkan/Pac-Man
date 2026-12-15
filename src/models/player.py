@@ -29,3 +29,6 @@ class Player:
         """Decrease the player's remaining lives."""
         if self.lives > 0:
             self.lives -= 1
+
+    def respawn(self) -> None:
+        """Reset the player to the spawn position."""
