@@ -16,3 +16,10 @@ class Maze:
     def in_bounds(self, x: int, y: int) -> bool:
         """Check whether a position is inside the maze."""
         return 0 <= x < self.width and 0 <= y < self.height
+
+    def get_cell(self, x: int, y: int) -> int:
+        """Return the wall bitmask of a maze cell."""
+        if not self.in_bounds(x, y):
+            raise ValueError("Position is outside the maze.")
+
+        return self.grid[y][x]
