@@ -16,3 +16,11 @@ class Player:
 
     def move(self, maze: Maze, direction: Direction) -> bool:
         """Move the player if the requested direction is accessible."""
+        if not maze.can_move(self.x, self.y, direction):
+            return False
+
+        self.x += direction.dx
+        self.y += direction.dy
+        self.direction = direction
+
+        return True
