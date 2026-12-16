@@ -38,4 +38,4 @@ def bfs(
         path.append(position)
         position = visited[position]
     path.reverse()
-    raise NotImplementedError
+    return path
