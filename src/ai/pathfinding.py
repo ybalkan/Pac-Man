@@ -2,3 +2,11 @@ from collections import deque
 
 from src.models.direction import Direction
 from src.models.maze import Maze
+
+def bfs(
+    maze: Maze,
+    start: tuple[int, int],
+    target: tuple[int, int]
+) -> list[tuple[int, int]]:
+    """Find the shortest path between two positions."""
+    raise NotImplementedError
