@@ -2,3 +2,15 @@ import json
 from pathlib import Path
 
 from pydantic import BaseModel, Field, ValidationError
+
+
+class HighscoreEntry(BaseModel):
+    """Represent a player's highscore entry."""
+
+    name: str = Field(
+        min_length=1,
+        max_length=10,
+        pattern=r"^[a-zA-Z0-9 ]+$"
+    )
+    score: int = Field(ge=0, strict=True)
+
