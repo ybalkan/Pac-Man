@@ -48,6 +48,7 @@ def read_config(path: Path) -> dict[str, object]:
 
     return data
 
+
 def validate_config(data: dict[str, object]) -> GameConfig:
     """Validate configuration and replace invalid values."""
     data = data.copy()
@@ -60,3 +61,22 @@ def validate_config(data: dict[str, object]) -> GameConfig:
                 key = str(issue["loc"][0])
                 print(f"Warning: Invalid '{key}'. Using default value.")
                 data.pop(key, None)
+
+
+def load_config(filename: str) -> GameConfig:
+    """Load and validate the game configuration."""
+    path = Path(filename)
+
+    if path.suffix.lower() != ".json":
+        raise ValueError("Configuration file must be a JSON file.")
+
+    try:
+        data = read_config(path)
+    except FileNotFoundError:
+        raise ValueError(f"Configuration file not found: {filename}") from None
+    except json.JSONDecodeError:
+        raise ValueError("Invalid JSON configuration.") from None
+    except (OSError, UnicodeError):
+        raise ValueError("Cannot read configuration file.") from None
+
+    return validate_config(data)
