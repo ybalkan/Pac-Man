@@ -34,3 +34,6 @@ class HighscoreManager:
         except (OSError, ValueError):
             print("Warning: Cannot load highscore file.")
             return
+        if not isinstance(data, list):
+            print("Warning: Invalid highscore file structure.")
+            return
