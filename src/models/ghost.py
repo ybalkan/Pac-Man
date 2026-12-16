@@ -32,4 +32,6 @@ class Ghost:
             return False
         self.x += direction.dx
         self.y += direction.dy
-        raise NotImplementedError
+        self.direction = direction
+
+        return True
