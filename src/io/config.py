@@ -35,4 +35,6 @@ class GameConfig(BaseModel):
 
 def read_config(path: Path) -> dict[str, object]:
     """Read the JSON configuration file."""
+    with path.open("r", encoding="utf-8") as file:
+        content = file.read()
     raise NotImplementedError
