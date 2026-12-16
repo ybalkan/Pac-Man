@@ -76,4 +76,6 @@ def flee(
         return None
     if not maze.in_bounds(*target):
         return None
+    best_direction: Direction | None = None
+    best_direction = -1
     raise NotImplementedError
