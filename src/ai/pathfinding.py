@@ -28,4 +28,5 @@ def bfs(
             pass
             if neighbor in visited:
                 continue
+            visited[neighbor] = current
     raise NotImplementedError
