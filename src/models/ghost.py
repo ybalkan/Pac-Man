@@ -28,4 +28,6 @@ class Ghost:
         """Move the ghost in the requested direction."""
         if self.state == GhostState.EATEN:
             return False
+        if not maze.can_move(self.x, self.y, direction):
+            return False
         raise NotImplementedError
