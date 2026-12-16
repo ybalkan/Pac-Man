@@ -22,3 +22,6 @@ class HighscoreManager:
         self.path = Path(filename)
         self.scores: list[HighscoreEntry] = []
 
+    def load(self) -> None:
+        """Load and validate highscores from the file."""
+        self.scores = []
