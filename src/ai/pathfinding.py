@@ -24,4 +24,6 @@ def bfs(
         current = to_visit.popleft()
         if current == target:
             break
+        for neighbor in maze.get_accessible_neighbors(*current):
+            pass
     raise NotImplementedError
