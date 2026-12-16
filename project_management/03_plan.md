@@ -1,4 +1,3 @@
-
 [← Back to README](../README.md)
 
 # Plan
@@ -109,7 +108,7 @@ Record the actual completion date and time for each task.
 - [x] `15/12/2026 - 19:34` Direction model.
 - [x] `15/12/2026 - 21:51` Maze model.
 - [x] `15/12/2026 - 22:38` Player model.
-- [ ] `--/--/---- - --:--` Ghost model.
+- [x] `16/12/2026 - 11:20` Ghost model.
 - [ ] `--/--/---- - --:--` BFS pathfinding.
 - [ ] `--/--/---- - --:--` Ghost behavior.
 - [ ] `--/--/---- - --:--` Highscore management.
@@ -144,6 +143,20 @@ Record the actual completion date and time for each task.
 - [ ] `--/--/---- - --:--` Documentation completion.
 - [ ] `--/--/---- - --:--` Final review.
 - [ ] `--/--/---- - --:--` Project submission.
+
+## Work Log
+
+### December 16, 2026 — Yusuf
+
+- **Estimated start:** 09:28
+- **End:** 11:20
+- **Estimated duration:** 1 hour 52 minutes
+- **Module:** `src/models/ghost.py`
+- **Work:** Ghost initialization, states, movement, state changes, and respawn.
+- **Testing:** All 10 functional checks passed.
+- **Code quality:** Flake8 and mypy passed.
+- **Status:** Completed.
+- **Next task:** BFS pathfinding.
 
 ## Risks and Problems
 
