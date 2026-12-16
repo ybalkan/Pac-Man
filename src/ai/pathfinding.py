@@ -26,4 +26,6 @@ def bfs(
             break
         for neighbor in maze.get_accessible_neighbors(*current):
             pass
+            if neighbor in visited:
+                continue
     raise NotImplementedError
