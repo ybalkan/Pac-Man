@@ -40,4 +40,4 @@ class Ghost:
         """Allow the player to eat the ghost."""
         if self.state == GhostState.EATEN:
             return
-        raise NotImplementedError
+        self.state = GhostState.EAT
