@@ -84,4 +84,7 @@ def flee(
         next_x = start[0] + drt.dx
         next_y = start[1] + drt.dy
         path = bfs(maze, (next_x, next_y), target)
-    raise NotImplementedError
+        if not path:
+            continue
+        distance = len(path) - 1
+        raise NotImplementedError
