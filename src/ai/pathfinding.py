@@ -54,4 +54,5 @@ def chase(
     target: tuple[int, int]
 ) -> Direction | None:
     """Find the next direction to chase the target."""
+    path = bfs(maze, start, target)
     raise NotImplementedError
