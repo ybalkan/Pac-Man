@@ -1,4 +1,3 @@
-
 [← Back to README](../README.md)
 
 # Check
@@ -69,9 +68,35 @@ Document failures in Bugs and Fixes and retest after corrections.
 - [ ] `--/--/---- - --:--` Normal ghost collision removes one life.
 - [ ] `--/--/---- - --:--` Player respawns at the center after losing a life.
 
+### Ghost
+
+- [x] `16/12/2026 - 11:20` Ghost initialization works.
+- [x] `16/12/2026 - 11:20` Ghost movement works in the tested direction.
+- [x] `16/12/2026 - 11:20` Movement outside maze boundaries is prevented.
+- [x] `16/12/2026 - 11:20` Invalid state transitions are prevented.
+- [x] `16/12/2026 - 11:20` Eat state transition works.
+- [x] `16/12/2026 - 11:20` Normal state transition works.
+- [x] `16/12/2026 - 11:20` Eaten state transition works.
+- [x] `16/12/2026 - 11:20` Eaten ghosts cannot move.
+- [x] `16/12/2026 - 11:20` Eaten state protection works.
+- [x] `16/12/2026 - 11:20` Ghost respawn works.
+
+### Pathfinding
+
+- [x] `16/12/2026 - 12:33` BFS finds a valid path.
+- [x] `16/12/2026 - 12:33` Path starts at the correct position.
+- [x] `16/12/2026 - 12:33` Path ends at the correct position.
+- [x] `16/12/2026 - 12:33` Path respects maze walls in the tested maze.
+- [x] `16/12/2026 - 12:33` Path contains no repeated positions.
+- [x] `16/12/2026 - 12:33` Same start and target are handled.
+- [x] `16/12/2026 - 12:33` Invalid start is handled.
+- [x] `16/12/2026 - 12:33` Invalid target is handled.
+- [x] `16/12/2026 - 12:33` Unreachable target is handled.
+- [x] `16/12/2026 - 12:33` BFS finds the shortest path in the test maze.
+
 ### Ghost AI
 
-- [ ] `--/--/---- - --:--` BFS finds valid shortest paths.
+- [x] `16/12/2026 - 12:33` BFS finds valid shortest paths in tested scenarios.
 - [ ] `--/--/---- - --:--` Ghosts move autonomously without crossing walls.
 - [ ] `--/--/---- - --:--` Normal ghosts chase the player.
 - [ ] `--/--/---- - --:--` Edible ghosts flee from the player.
@@ -120,7 +145,7 @@ Document failures in Bugs and Fixes and retest after corrections.
 
 - [ ] `--/--/---- - --:--` Minimum supported maze size works.
 - [ ] `--/--/---- - --:--` Simultaneous inputs and rapid direction changes work.
-- [ ] `--/--/---- - --:--` BFS handles unreachable destinations.
+- [x] `16/12/2026 - 12:33` BFS handles unreachable destinations.
 - [ ] `--/--/---- - --:--` Simultaneous ghost collisions are handled.
 - [ ] `--/--/---- - --:--` Pacgums cannot be collected twice.
 - [ ] `--/--/---- - --:--` Multiple super-pacgums are handled consistently.
@@ -162,7 +187,7 @@ Document failures in Bugs and Fixes and retest after corrections.
 - [x] `15/12/2026 - 21:20` direction.py passes Flake8 and mypy.
 - [x] `15/12/2026 - 21:20` maze.py passes Flake8 and mypy.
 - [x] `15/12/2026 - 22:40` player.py passes Flake8 and mypy.
-- [ ] `--/--/---- - --:--` ghost.py passes Flake8 and mypy.
+- [x] `16/12/2026 - ??:??` ghost.py passes Flake8 and mypy.
 - [ ] `--/--/---- - --:--` pathfinding.py passes Flake8 and mypy.
 - [ ] `--/--/---- - --:--` config.py passes Flake8 and mypy.
 - [ ] `--/--/---- - --:--` highscore.py passes Flake8 and mypy.
@@ -180,6 +205,16 @@ Document failures in Bugs and Fixes and retest after corrections.
 ## Bugs and Fixes
 
 No functional bugs recorded yet.
+
+### BUG-001
+
+- **Date:** 16/12/2026 - 12:28
+- **Module:** Pathfinding and package initialization
+- **Problem:** Flake8 reported F401 and W292 errors.
+- **Expected Result:** All files pass Flake8 and mypy.
+- **Cause and Solution:** Removed the unused import and added missing newlines.
+- **Responsible:** ybalkan
+- **Status:** Fixed, lint verification pending.
 
 ### Bug Report Template
 
