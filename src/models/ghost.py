@@ -59,4 +59,4 @@ class Ghost:
         self.x = self.spawn_x
         self.y = self.spawn_y
         self.direction = None
-        raise NotImplementedError
+        self.state = GhostState.NORMAL
