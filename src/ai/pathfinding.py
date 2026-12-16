@@ -1,6 +1,7 @@
 from collections import deque
 
 from src.models.maze import Maze
+from src.models.direction import Direction
 
 
 def bfs(
@@ -45,3 +46,12 @@ def bfs(
 
     path.reverse()
     return path
+
+
+def chase(
+    maze: Maze,
+    start: tuple[int, int],
+    target: tuple[int, int]
+) -> Direction | None:
+    """Find the next direction to chase the target."""
+    raise NotImplementedError
