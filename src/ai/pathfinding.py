@@ -32,4 +32,5 @@ def bfs(
             to_visit.append(neighbor)
     if target not in visited:
         return []
+    path: list[tuple[int, int]] = []
     raise NotImplementedError
