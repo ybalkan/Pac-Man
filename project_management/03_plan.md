@@ -110,7 +110,7 @@ Record the actual completion date and time for each task.
 - [x] `15/12/2026 - 22:38` Player model.
 - [x] `16/12/2026 - 11:20` Ghost model.
 - [x] `16/12/2026 - 12:31` BFS pathfinding.
-- [ ] `--/--/---- - --:--` Ghost behavior.
+- [x] `16/12/2026 - 13:53` Ghost behavior (chase and flee).
 - [ ] `--/--/---- - --:--` Highscore management.
 
 ### Gameplay & Rendering — Kerem
