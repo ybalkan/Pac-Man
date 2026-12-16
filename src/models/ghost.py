@@ -44,4 +44,6 @@ class Ghost:
 
     def make_normal(self) -> None:
         """Return the ghost to its normal state."""
+        if self.state == GhostState.EATEN:
+            return
         raise NotImplementedError
