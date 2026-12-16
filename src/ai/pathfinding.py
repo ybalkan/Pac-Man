@@ -60,9 +60,9 @@ def chase(
     next_x, next_y = path[1]
     dx = next_x - start[0]
     dy = next_y - start[1]
-    for direction in Direction:
-        if direction.delta == (dx, dy):
-            return direction
+    for drt in Direction:
+        if drt.delta == (dx, dy):
+            return drt
     return None
 
 
@@ -81,4 +81,6 @@ def flee(
     for drt in Direction:
         if not maze.can_move(*start, drt):
             continue
+            next_x = start[0] + drt.dx
+            next_y = start[1] + drt.dy
     raise NotImplementedError
