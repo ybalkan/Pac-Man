@@ -56,4 +56,6 @@ class Ghost:
 
     def respawn(self) -> None:
         """Reset the ghost to its spawn position."""
+        self.x = self.spawn_x
+        self.y = self.spawn_y
         raise NotImplementedError
