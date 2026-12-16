@@ -26,4 +26,6 @@ class Ghost:
 
     def move(self, maze: Maze, direction: Direction) -> bool:
         """Move the ghost in the requested direction."""
+        if self.state == GhostState.EATEN:
+            return False
         raise NotImplementedError
