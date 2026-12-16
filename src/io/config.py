@@ -31,3 +31,8 @@ class GameConfig(BaseModel):
         ],
         min_length=10
     )
+
+
+def read_config(path: Path) -> dict[str, object]:
+    """Read the JSON configuration file."""
+    raise NotImplementedError
