@@ -1,6 +1,15 @@
+from enum import Enum
+
 from src.models.direction import Direction
 from src.models.maze import Maze
-from enum import Enum
+
+
+class GhostState(Enum):
+    """Represent the possible states of a ghost."""
+
+    NORMAL = 1
+    EDIBLE = 2
+    EATEN = 3
 
 
 class Ghost:
@@ -13,10 +22,3 @@ class Ghost:
         self.spawn_x = x
         self.spawn_y = y
         self.direction: Direction | None = None
-
-class GhostState(Enum):
-    """Represent the possible states of a ghost."""
-
-    NORMAL = 1
-    EDIBLE = 2
-    EATEN = 3
