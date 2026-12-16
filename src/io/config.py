@@ -47,3 +47,16 @@ def read_config(path: Path) -> dict[str, object]:
         raise ValueError("Configuration must be a JSON object.")
 
     return data
+
+def validate_config(data: dict[str, object]) -> GameConfig:
+    """Validate configuration and replace invalid values."""
+    data = data.copy()
+
+    while True:
+        try:
+            return GameConfig.model_validate(data)
+        except ValidationError as error:
+            for issue in error.errors():
+                key = str(issue["loc"][0])
+                print(f"Warning: Invalid '{key}'. Using default value.")
+                data.pop(key, None)
