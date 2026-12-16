@@ -27,8 +27,8 @@ class HighscoreManager:
         """Load and validate highscores from the file."""
         self.scores = []
         try:
-            with self.path.open("r", encoding="utf-8") as file:
-                data = json.load(file)
+            with self.path.open("r", encoding="utf-8") as f:
+                data = json.load(f)
         except FileNotFoundError:
             return
         except (OSError, ValueError):
