@@ -37,4 +37,5 @@ def bfs(
     while position is not None:
         path.append(position)
         position = visited[position]
+    path.reverse()
     raise NotImplementedError
