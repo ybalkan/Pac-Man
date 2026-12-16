@@ -8,7 +8,7 @@ class GhostState(Enum):
     """Represent the possible states of a ghost."""
 
     NORMAL = 1
-    EDIBLE = 2
+    EAT = 2
     EATEN = 3
 
 
@@ -35,3 +35,7 @@ class Ghost:
         self.direction = direction
 
         return True
+
+    def make_eat(self) -> None:
+        """Allow the player to eat the ghost."""
+        raise NotImplementedError
