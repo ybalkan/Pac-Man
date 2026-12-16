@@ -30,3 +30,6 @@ class HighscoreManager:
                 data = json.load(file)
         except FileNotFoundError:
             return
+        except (OSError, ValueError):
+            print("Warning: Cannot load highscore file.")
+            return
