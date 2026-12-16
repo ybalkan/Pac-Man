@@ -20,4 +20,6 @@ def bfs(
     visited: dict[tuple[int, int], tuple[int, int] | None] = {
         start: None
     }
+    while to_visit:
+        current = to_visit.popleft()
     raise NotImplementedError
