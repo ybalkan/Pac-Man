@@ -57,4 +57,5 @@ def chase(
     path = bfs(maze, start, target)
     if len(path) < 2:
         return None
+    next_x, next_y = path[1]
     raise NotImplementedError
