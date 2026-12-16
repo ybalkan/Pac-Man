@@ -38,4 +38,6 @@ class Ghost:
 
     def make_eat(self) -> None:
         """Allow the player to eat the ghost."""
+        if self.state == GhostState.EATEN:
+            return
         raise NotImplementedError
