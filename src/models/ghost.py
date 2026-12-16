@@ -22,3 +22,4 @@ class Ghost:
         self.spawn_x = x
         self.spawn_y = y
         self.direction: Direction | None = None
+        self.state: GhostState = GhostState.NORMAL
