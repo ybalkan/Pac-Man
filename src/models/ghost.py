@@ -58,4 +58,5 @@ class Ghost:
         """Reset the ghost to its spawn position."""
         self.x = self.spawn_x
         self.y = self.spawn_y
+        self.direction = None
         raise NotImplementedError
