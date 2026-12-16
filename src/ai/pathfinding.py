@@ -13,4 +13,6 @@ def bfs(
         return []
     if not maze.in_bounds(*target):
         return []
+    if start == target:
+        return [start]
     raise NotImplementedError
