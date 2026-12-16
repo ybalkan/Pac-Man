@@ -53,3 +53,7 @@ class Ghost:
         if self.state != GhostState.EAT:
             return
         self.state = GhostState.EATEN
+
+    def respawn(self) -> None:
+        """Reset the ghost to its spawn position."""
+        raise NotImplementedError
