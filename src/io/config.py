@@ -8,3 +8,6 @@ class LevelConfig(BaseModel):
 
     width: int = Field(default=20, ge=1)
     height: int = Field(default=20, ge=1)
+
+class GameConfig(BaseModel):
+    """Represent the main game configuration."""
