@@ -53,6 +53,10 @@ def validate_config(data: dict[str, object]) -> GameConfig:
     """Validate configuration and replace invalid values."""
     data = data.copy()
 
+    for key in GameConfig.model_fields:
+        if key not in data:
+            print(f"Warning: Missing '{key}'. Using default value.")
+
     while True:
         try:
             return GameConfig.model_validate(data)
