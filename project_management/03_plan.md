@@ -109,7 +109,7 @@ Record the actual completion date and time for each task.
 - [x] `15/12/2026 - 21:51` Maze model.
 - [x] `15/12/2026 - 22:38` Player model.
 - [x] `16/12/2026 - 11:20` Ghost model.
-- [ ] `--/--/---- - --:--` BFS pathfinding.
+- [x] `16/12/2026 - 12:31` BFS pathfinding.
 - [ ] `--/--/---- - --:--` Ghost behavior.
 - [ ] `--/--/---- - --:--` Highscore management.
 
