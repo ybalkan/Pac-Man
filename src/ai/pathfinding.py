@@ -30,4 +30,6 @@ def bfs(
                 continue
             visited[neighbor] = current
             to_visit.append(neighbor)
+    if target not in visited:
+        return []
     raise NotImplementedError
