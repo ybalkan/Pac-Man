@@ -14,3 +14,6 @@ class HighscoreEntry(BaseModel):
     )
     score: int = Field(ge=0, strict=True)
 
+class HighscoreManager:
+    """Manage persistent player highscores."""
+
