@@ -17,3 +17,8 @@ class HighscoreEntry(BaseModel):
 class HighscoreManager:
     """Manage persistent player highscores."""
 
+    def __init__(self, filename: str) -> None:
+        """Initialize the highscore manager."""
+        self.path = Path(filename)
+        self.scores: list[HighscoreEntry] = []
+
