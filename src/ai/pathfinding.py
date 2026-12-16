@@ -22,4 +22,6 @@ def bfs(
     }
     while to_visit:
         current = to_visit.popleft()
+        if current == target:
+            break
     raise NotImplementedError
