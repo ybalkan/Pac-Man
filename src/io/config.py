@@ -11,3 +11,10 @@ class LevelConfig(BaseModel):
 
 class GameConfig(BaseModel):
     """Represent the main game configuration."""
+
+    highscore_filename: str = Field(
+        default="highscore.json", min_length=1
+    )
+    lives: int = Field(default=3, ge=1)
+
+
