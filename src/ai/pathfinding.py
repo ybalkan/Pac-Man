@@ -9,4 +9,6 @@ def bfs(
     target: tuple[int, int]
 ) -> list[tuple[int, int]]:
     """Find the shortest path between two positions."""
+    if not maze.in_bounds(*start):
+        return []
     raise NotImplementedError
