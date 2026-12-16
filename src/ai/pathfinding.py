@@ -33,4 +33,5 @@ def bfs(
     if target not in visited:
         return []
     path: list[tuple[int, int]] = []
+    position: tuple[int, int] | None = target
     raise NotImplementedError
