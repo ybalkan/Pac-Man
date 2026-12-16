@@ -17,7 +17,7 @@ def bfs(
     if start == target:
         return [start]
     to_visit: deque[tuple[int, int]] = deque([start])
-    came_from: dict[tuple[int, int], tuple[int, int] | None] = {
+    visited: dict[tuple[int, int], tuple[int, int] | None] = {
         start: None
     }
     raise NotImplementedError
