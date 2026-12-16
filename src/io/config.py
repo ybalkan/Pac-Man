@@ -57,6 +57,20 @@ def validate_config(data: dict[str, object]) -> GameConfig:
         if key not in data:
             print(f"Warning: Missing '{key}'. Using default value.")
 
+    levels = data.get("level")
+
+    if isinstance(levels, list):
+        for index, level in enumerate(levels):
+            if not isinstance(level, dict):
+                continue
+
+            for key in LevelConfig.model_fields:
+                if key not in level:
+                    print(
+                        f"Warning: Missing '{key}' in level {index + 1}."
+                        " Using default value."
+                    )
+
     while True:
         try:
             return GameConfig.model_validate(data)
