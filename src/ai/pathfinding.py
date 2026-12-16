@@ -63,4 +63,4 @@ def chase(
     for direction in Direction:
         if direction.delta == (dx, dy):
             return direction
-    raise NotImplementedError
+    return None
