@@ -15,4 +15,5 @@ def bfs(
         return []
     if start == target:
         return [start]
+    to_visit: deque[tuple[int, int]] = deque([start])
     raise NotImplementedError
