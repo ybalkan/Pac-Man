@@ -47,3 +47,7 @@ class Ghost:
         if self.state == GhostState.EATEN:
             return
         self.state = GhostState.NORMAL
+
+    def make_eaten(self) -> None:
+        """Mark the ghost as eaten."""
+        raise NotImplementedError
