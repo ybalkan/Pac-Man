@@ -52,4 +52,4 @@ class Ghost:
         """Mark the ghost as eaten."""
         if self.state != GhostState.EAT:
             return
-        raise NotImplementedError
+        self.state = GhostState.EATEN
