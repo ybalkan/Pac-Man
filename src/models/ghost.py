@@ -30,4 +30,6 @@ class Ghost:
             return False
         if not maze.can_move(self.x, self.y, direction):
             return False
+        self.x += direction.dx
+        self.y += direction.dy
         raise NotImplementedError
