@@ -59,12 +59,16 @@ Fix and retest any failed checks.
 
 ### Ghost AI
 
+### Ghost AI
+
 - [x] `16/12/2026 - 12:31` BFS pathfinding and shortest path.
 - [x] `16/12/2026 - 12:31` Path validity and unreachable targets.
-- [x] `16/12/2026 - 13:29` Chase direction in all four directions.
-- [x] `16/12/2026 - 13:29` Invalid and equal positions.
-- [x] `16/12/2026 - 13:29` Chase simulation in generated maze.
-- [ ] `--/--/---- - --:--` Flee behavior.
+- [x] `16/12/2026 - 13:27` Chase direction in all four directions.
+- [x] `16/12/2026 - 13:27` Invalid and equal positions.
+- [x] `16/12/2026 - 13:27` Chase simulation in generated maze.
+- [x] `16/12/2026 - 13:52` Flee direction in all four directions.
+- [x] `16/12/2026 - 13:52` Invalid positions and blocked movement.
+- [x] `16/12/2026 - 13:52` Best escape direction.
 - [ ] `--/--/---- - --:--` Autonomous ghost movement.
 - [ ] `--/--/---- - --:--` Chase and flee during gameplay.
 - [ ] `--/--/---- - --:--` Delayed ghost respawn.
