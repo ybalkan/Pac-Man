@@ -90,4 +90,4 @@ def flee(
         if distance > best_distance:
             best_distance = distance
             best_direction = drt
-        raise NotImplementedError
+        return best_direction
