@@ -64,3 +64,12 @@ def chase(
         if direction.delta == (dx, dy):
             return direction
     return None
+
+
+def flee(
+    maze: Maze,
+    start: tuple[int, int],
+    target: tuple[int, int]
+) -> Direction | None:
+    """Find the next direction to move away from the target."""
+    raise NotImplementedError
