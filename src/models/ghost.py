@@ -46,4 +46,4 @@ class Ghost:
         """Return the ghost to its normal state."""
         if self.state == GhostState.EATEN:
             return
-        raise NotImplementedError
+        self.state = GhostState.NORMAL
