@@ -37,4 +37,13 @@ def read_config(path: Path) -> dict[str, object]:
     """Read the JSON configuration file."""
     with path.open("r", encoding="utf-8") as file:
         content = file.read()
-    raise NotImplementedError
+
+    lines = content.splitlines()
+    lines = [line for line in lines if not line.lstrip().startswith("#")]
+
+    data = json.loads("\n".join(lines))
+
+    if not isinstance(data, dict):
+        raise ValueError("Configuration must be a JSON object.")
+
+    return data
