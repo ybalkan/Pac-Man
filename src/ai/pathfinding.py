@@ -87,4 +87,7 @@ def flee(
         if not path:
             continue
         distance = len(path) - 1
+        if distance > best_distance:
+            best_distance = distance
+            best_direction = drt
         raise NotImplementedError
