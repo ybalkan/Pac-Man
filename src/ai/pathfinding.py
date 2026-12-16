@@ -81,6 +81,6 @@ def flee(
     for drt in Direction:
         if not maze.can_move(*start, drt):
             continue
-            next_x = start[0] + drt.dx
-            next_y = start[1] + drt.dy
+        next_x = start[0] + drt.dx
+        next_y = start[1] + drt.dy
     raise NotImplementedError
