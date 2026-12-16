@@ -11,4 +11,6 @@ def bfs(
     """Find the shortest path between two positions."""
     if not maze.in_bounds(*start):
         return []
+    if not maze.in_bounds(*target):
+        return []
     raise NotImplementedError
