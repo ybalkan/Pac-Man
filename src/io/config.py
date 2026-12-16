@@ -3,17 +3,19 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field, ValidationError
 
+
 class LevelConfig(BaseModel):
     """Represent the configuration of a game level."""
 
     width: int = Field(default=20, ge=1)
     height: int = Field(default=20, ge=1)
 
+
 class GameConfig(BaseModel):
     """Represent the main game configuration."""
 
     highscore_filename: str = Field(
-        default="highscore.json", min_length=1
+        default="highscores.json", min_length=1
     )
     lives: int = Field(default=3, ge=1)
     pacgum: int = Field(default=42, ge=1)
@@ -22,4 +24,10 @@ class GameConfig(BaseModel):
     points_per_ghost: int = Field(default=200, ge=0)
     seed: int = Field(default=42, ge=0)
     level_max_time: int = Field(default=90, ge=1)
-
+    level: list[LevelConfig] = Field(
+        default_factory=lambda: [
+            LevelConfig(width=i, height=i)
+            for i in range(20, 30)
+        ],
+        min_length=10
+    )
