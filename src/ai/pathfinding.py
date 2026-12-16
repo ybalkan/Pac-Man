@@ -72,4 +72,8 @@ def flee(
     target: tuple[int, int]
 ) -> Direction | None:
     """Find the next direction to move away from the target."""
+    if not maze.in_bounds(*start):
+        return None
+    if not maze.in_bounds(*target):
+        return None
     raise NotImplementedError
