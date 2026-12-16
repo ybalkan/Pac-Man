@@ -60,4 +60,7 @@ def chase(
     next_x, next_y = path[1]
     dx = next_x - start[0]
     dy = next_y - start[1]
+    for direction in Direction:
+        if direction.delta == (dx, dy):
+            return direction
     raise NotImplementedError
