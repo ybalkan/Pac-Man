@@ -55,4 +55,6 @@ def chase(
 ) -> Direction | None:
     """Find the next direction to chase the target."""
     path = bfs(maze, start, target)
+    if len(path) < 2:
+        return None
     raise NotImplementedError
