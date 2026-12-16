@@ -23,3 +23,7 @@ class Ghost:
         self.spawn_y = y
         self.direction: Direction | None = None
         self.state: GhostState = GhostState.NORMAL
+
+    def move(self, maze: Maze, direction: Direction) -> bool:
+        """Move the ghost in the requested direction."""
+        raise NotImplementedError
