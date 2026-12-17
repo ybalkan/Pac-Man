@@ -34,6 +34,24 @@ maintainability, and subject compliance.
 Technical choices are subject to compatibility testing
 and may be adjusted during implementation.
 
+### Gameplay Defaults
+
+- Level timeout ends the game.
+- Ghosts move every 0.35 seconds.
+- Super-pacgum effect lasts 10 seconds.
+- Eaten ghosts respawn after 5 seconds.
+- F1 skips the current level for peer review.
+
+### Pygame and MiniLibX Compatibility
+
+- Window creation and cleanup map to `mlx_new_window` and
+  `mlx_destroy_window`.
+- Keyboard events map to `mlx_hook`.
+- Primitive drawing maps to pixel/image drawing.
+- Text rendering maps to `mlx_string_put`.
+- Display refresh maps to the MLX event loop.
+- Frame timing uses Python's `time` module, not Pygame's timer API.
+
 ## Project Structure
 
 ```text
@@ -142,6 +160,8 @@ Manages the graphical interface and user interaction.
   pause, victory, game-over, and player name input screens.
 - `hud.py`: Displays score, remaining lives,
   current level, and remaining time.
+- `Renderer` receives a highscore loader returning `(name, score)` rows and
+  a saver accepting `(name, score)`.
 
 ### I/O
 
@@ -318,16 +338,8 @@ Missing or invalid highscore files are handled gracefully.
 
 ## Pending Decisions
 
-The following details will be finalized during development:
-
-- Timeout behavior.
-- Player and ghost movement speeds.
-- Power-up duration.
-- Ghost respawn delay.
-- Ghost behavior variations.
-- Cheat mode features and activation controls.
-- Maze generator integration details.
-- Graphical library compatibility.
+- Player movement speed and ghost behavior variations.
+- Peer verification of Pygame/MiniLibX API compatibility.
 - Packaging and deployment compatibility.
 
 
