@@ -27,7 +27,7 @@ class Score:
 
         if collected == "pacgum":
             self.total += self.points_per_pacgum
-        elif collected == "superpacgum":
+        elif collected == "super_pacgum":
             self.total += self.points_per_super_pacgum
 
         self.total += ghosts_eaten * self.points_per_ghost
