@@ -31,8 +31,10 @@ def resolve_collisions(
             ghosts_eaten += 1
         elif ghost.state == GhostState.NORMAL:
             life_lost = True
-            player.lose_life()
-            if player.is_alive():
-                player.respawn()
+
+    if life_lost:
+        player.lose_life()
+        if player.is_alive():
+            player.respawn()
 
     return collected, ghosts_eaten, life_lost
