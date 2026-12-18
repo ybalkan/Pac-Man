@@ -1,131 +1,45 @@
-[← Back to README](../README.md)
+[Back to README](../README.md) · [Requirements](01_notes.md) · [Design](02_design.md) · [Checks](04_check.md)
 
-# Plan
+# Team plan and progress
 
-## Team — Ragnarok
+## Team Ragnarok
 
-- Yusuf Balkan (ybalkan)
-- Kerem Şener (ksener)
+- **Yusuf Balkan (`ybalkan`)** — subject analysis, documentation, direction,
+  maze, player and ghost models, BFS, configuration and highscore validation.
+- **Kerem Şener (`ksener`)** — game engine, levels, collisions, score, rendering,
+  menus, HUD, entry point and highscore integration.
+- **Shared** — architecture decisions, integration, code review, tests,
+  packaging, platform delivery and submission.
 
-Both members develop, test, review, and maintain the project.
+The team divided tasks by module and documented shared interfaces in the
+[design](02_design.md). The [checklist](04_check.md) separates recorded tests
+from open checks and links issues to the affected components.
 
-## Task Distribution
+## Planned sequence and actual progress
 
-### Yusuf — Core System & AI
+| Phase | Planned outcome | Evidence and remaining work |
+| --- | --- | --- |
+| 1. Preparation | Agree on scope and repository structure | Requirements, Makefile, module directories and wheel are tracked. |
+| 2. Core | Define models, settings and engine | Models and validation are implemented. Component checks are recorded. |
+| 3. Movement | Share maze rules across movement, BFS and collisions | Shared neighbor checks and collision handling are present. The loader uses the assigned wheel directly. |
+| 4. Progression | Connect ghosts, scores and level transitions | Engine and storage are implemented. Saved rankings passed isolated tests. Automated transitions covered all ten levels. |
+| 5. Interface | Connect menus, HUD, keyboard and review controls | Rendering and F1 handling are present. Simulated keyboard events covered menu navigation and victory. |
+| 6. Verification | Check integration and build a package | Both lint targets passed. The root specification includes controls and configuration instructions. |
+| 7. Delivery | Test a clean install and share a private build | The Ubuntu package and platform installation still need verification. |
 
-- `src/models/direction.py`
-- `src/models/maze.py`
-- `src/models/player.py`
-- `src/models/ghost.py`
-- `src/ai/pathfinding.py`
-- `src/io/config.py`
-- `src/io/highscore.py`
+## Risks and mitigation
 
-### Kerem — Gameplay & Rendering
+| Risk | Review action |
+| --- | --- |
+| A different generator remains installed locally | Use a fresh environment with only the assigned wheel and check the import, rectangular grids and repeatability. |
+| Unreachable or sparse dots | Compare reachable cells with dot positions and corridor coverage on every default size. |
+| Unclear MLX equivalence | Compare each graphics call with the corresponding MLX operation before sign-off. |
+| Slow ghost decisions | Exercise all four ghosts in flee mode on the largest board and check input response. |
+| Lost scores | Test malformed data, ties and write failures using a temporary score path. |
+| Build relies on the developer environment | Regenerate from the tracked specification and launch a downloaded copy on a clean Ubuntu desktop. |
 
-- `src/game/engine.py`
-- `src/game/level.py`
-- `src/game/collision.py`
-- `src/game/score.py`
-- `src/rendering/renderer.py`
-- `src/rendering/menu.py`
-- `src/rendering/hud.py`
+## Handoff
 
-### Shared
-
-- Integration and testing.
-- Documentation and code review.
-- Packaging and deployment.
-- Final review and submission.
-
-## Timeline
-
-**Duration:** 7 days (December 15–21, 2026)
-
-- **15 Dec:** Planning and environment.
-- **16 Dec:** Core models, configuration, and engine.
-- **17 Dec:** Maze, pathfinding, movement, and collisions.
-- **18 Dec:** Ghost AI, highscores, and progression.
-- **19 Dec:** UI, cheat mode, and integration.
-- **20 Dec:** Testing and packaging.
-- **21 Dec:** Deployment and submission.
-
-## Progress
-
-### Preparation
-
-- [x] `13/12/2026 - ??:??` Repository setup.
-- [x] `13/12/2026 - ??:??` Subject analysis.
-- [x] `14/12/2026 - ??:??` Technical research.
-- [x] `15/12/2026 - 12:27` Architecture design.
-- [x] `14/12/2026 - 21:32` Project structure.
-- [x] `15/12/2026 - 15:18` External package.
-- [ ] `--/--/---- - --:--` Project planning.
-- [ ] `--/--/---- - --:--` Environment setup.
-
-### Core System & AI — Yusuf
-
-- [x] `15/12/2026 - 19:34` Direction model.
-- [x] `15/12/2026 - 21:51` Maze model.
-- [x] `15/12/2026 - 22:38` Player model.
-- [x] `16/12/2026 - 11:20` Ghost model.
-- [x] `16/12/2026 - 12:31` BFS pathfinding.
-- [x] `16/12/2026 - 13:53` Chase and flee.
-- [x] `16/12/2026 - 15:47` Configuration validation.
-- [ ] `--/--/---- - --:--` Highscore management.
-
-### Gameplay & Rendering — Kerem
-
-- [ ] `--/--/---- - --:--` Game engine.
-- [ ] `--/--/---- - --:--` Level management.
-- [ ] `--/--/---- - --:--` Collision detection.
-- [ ] `--/--/---- - --:--` Scoring system.
-- [ ] `--/--/---- - --:--` Rendering.
-- [ ] `--/--/---- - --:--` Menus.
-- [ ] `--/--/---- - --:--` HUD.
-- [ ] `--/--/---- - --:--` Game progression.
-- [ ] `--/--/---- - --:--` Cheat mode.
-
-### Integration & Testing — Shared
-
-- [ ] `--/--/---- - --:--` Maze generator integration.
-- [ ] `--/--/---- - --:--` Component integration.
-- [ ] `--/--/---- - --:--` Gameplay testing.
-- [ ] `--/--/---- - --:--` Error and edge case testing.
-- [ ] `--/--/---- - --:--` Bug fixing.
-- [ ] `--/--/---- - --:--` Lint and type checks.
-- [ ] `--/--/---- - --:--` Subject compliance.
-
-### Delivery — Shared
-
-- [ ] `--/--/---- - --:--` Packaging.
-- [ ] `--/--/---- - --:--` Package testing.
-- [ ] `--/--/---- - --:--` Itch.io deployment.
-- [ ] `--/--/---- - --:--` Documentation.
-- [ ] `--/--/---- - --:--` Final review.
-- [ ] `--/--/---- - --:--` Submission.
-
-## Work Log
-
-### December 16 — Yusuf
-
-- `09:28 (estimated) – 11:20` Ghost model — 10/10 tests.
-- `12:31` BFS — 10/10 tests.
-- `13:27` Chase — 10/10 tests.
-- `13:53` Flee completed — 10/10 tests.
-- `15:47` Configuration — 14/14 tests.
-
-All completed modules passed Flake8 and mypy.
-
-## Risks
-
-- External maze generator compatibility.
-- Pygame and MiniLibX equivalence.
-- Module integration.
-- Game stability and performance.
-- Packaging and deployment.
-- Development delays.
-
-## Problem Log
-
-No active blockers recorded.
+The [acceptance record](04_check.md) distinguishes source tests, local package
+checks and platform delivery. An Ubuntu desktop playthrough and a private platform
+installation remain separate checks. No team conflict was recorded.
