@@ -95,6 +95,7 @@ class Menu:
     def _background(
         self, surface: pygame.Surface, title: str, subtitle: str
     ) -> None:
+        """Draw the common title and subtitle."""
         surface.fill(self.BACKGROUND)
         self._center(surface, title, self.title_font, self.YELLOW, 150)
         self._center(surface, subtitle, self.small_font, self.MUTED, 205)
@@ -109,6 +110,7 @@ class Menu:
         options: Sequence[str],
         selected: int,
     ) -> None:
+        """Highlight the selected menu option."""
         center_x = surface.get_width() // 2
         top = surface.get_height() // 2 - len(options) * 28
         for index, option in enumerate(options):
@@ -119,6 +121,7 @@ class Menu:
         self._footer(surface, "Use arrows/WASD and Enter")
 
     def _footer(self, surface: pygame.Surface, text: str) -> None:
+        """Draw the navigation hint below the menu."""
         self._center(
             surface,
             text,
@@ -135,6 +138,7 @@ class Menu:
         color: tuple[int, int, int],
         y: int,
     ) -> None:
+        """Align a line of text around the horizontal midpoint."""
         rendered = font.render(text, True, color)
         rect = rendered.get_rect(
             center=(surface.get_width() // 2, y)

@@ -47,6 +47,7 @@ class Renderer:
             pygame.quit()
 
     def _run(self) -> None:
+        """Dispatch events and redraw the active page until exit."""
         pygame.display.set_caption("Pac-Man")
         screen = pygame.display.set_mode((self.WIDTH, self.HEIGHT))
         menu = Menu()
@@ -113,7 +114,7 @@ class Renderer:
                     elif page == "ending" and engine is not None:
                         if event.key == pygame.K_BACKSPACE:
                             name = name[:-1]
-                        elif event.key == pygame.K_RETURN and name:
+                        elif event.key == pygame.K_RETURN and name.strip():
                             self.save_highscore(name, engine.score.total)
                             scores = list(self.load_highscores())
                             engine = None
@@ -161,6 +162,7 @@ class Renderer:
         engine: GameEngine,
         hud: HUD,
     ) -> None:
+        """Draw the maze, characters and status panel."""
         surface.fill(self.BACKGROUND)
         maze = engine.level.maze
         cell = max(1, min(24, (self.HEIGHT - 100) // maze.height,
@@ -217,14 +219,15 @@ class Renderer:
 
         hud.draw(surface, engine, self.WIDTH - 250, 120)
         hint = hud.small_font.render(
-            "Move: arrows/WASD   Pause: P   Cheat: F1",
+            "WASD / Arrows   P: Pause   F1: Skip",
             True,
             (150, 160, 180),
         )
-        surface.blit(hint, (self.WIDTH - 275, 360))
+        surface.blit(hint, (self.WIDTH - 290, 360))
 
     @staticmethod
     def _move_selection(key: int, selected: int, count: int) -> int:
+        """Return the wrapped menu index for a navigation key."""
         if key in (pygame.K_UP, pygame.K_w):
             return (selected - 1) % count
         if key in (pygame.K_DOWN, pygame.K_s):
@@ -233,6 +236,7 @@ class Renderer:
 
     @staticmethod
     def _direction(key: int) -> Direction | None:
+        """Translate a movement key into a direction if applicable."""
         return {
             pygame.K_UP: Direction.NORTH,
             pygame.K_w: Direction.NORTH,
