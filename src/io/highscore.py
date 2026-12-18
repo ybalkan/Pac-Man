@@ -39,7 +39,7 @@ class HighscoreManager:
                 data = json.load(file)
         except FileNotFoundError:
             return []
-        except json.JSONDecodeError:
+        except (json.JSONDecodeError, RecursionError):
             print(f"Warning: Invalid highscore JSON in '{self.path}'.")
             return []
         except UnicodeError as error:
