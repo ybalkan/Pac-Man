@@ -90,6 +90,7 @@ class GameEngine:
             self._advance_level()
 
     def _resolve_collisions(self) -> None:
+        """Apply contact results and check for the end of the level."""
         collected, ghosts_eaten, life_lost = resolve_collisions(self.level)
         self.score.add(collected, ghosts_eaten)
 
@@ -101,6 +102,7 @@ class GameEngine:
             self._advance_level()
 
     def _move_ghosts(self) -> None:
+        """Advance active ghosts according to their current states."""
         player_position = (self.level.player.x, self.level.player.y)
         for ghost in self.level.ghosts:
             if ghost.state == GhostState.EATEN:
@@ -115,6 +117,7 @@ class GameEngine:
                 ghost.move(self.level.maze, direction)
 
     def _update_timers(self, delta_time: float) -> None:
+        """Advance power and respawn timers by elapsed seconds."""
         if self._power_timer > 0:
             self._power_timer = max(0.0, self._power_timer - delta_time)
             if self._power_timer == 0:
@@ -134,6 +137,7 @@ class GameEngine:
                 self._respawn_timers[ghost] = remaining
 
     def _advance_level(self) -> None:
+        """Carry lives and score forward or declare victory."""
         if self.level_index + 1 >= len(self.config.level):
             self.state = GameState.VICTORY
             return
@@ -145,6 +149,7 @@ class GameEngine:
         self._reset_timers()
 
     def _reset_timers(self) -> None:
+        """Clear transient timers for a fresh level."""
         self._ghost_timer = 0.0
         self._power_timer = 0.0
         self._respawn_timers.clear()
