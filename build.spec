@@ -3,7 +3,8 @@ from pathlib import Path
 project_root = Path(SPECPATH)
 assets_dir = project_root / "assets"
 
-datas = [(str(project_root / "config.json"), ".")]
+datas = [(str(project_root / name), ".")
+         for name in ("config.json", "README.md")]
 datas.extend(
     (str(asset), "assets")
     for asset in sorted(assets_dir.iterdir())
