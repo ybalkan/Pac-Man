@@ -1,6 +1,6 @@
 from random import Random
 
-from mazegenerator import MazeGenerator
+from mazegen import MazeGenerator
 
 from src.io.config import GameConfig
 from src.models.ghost import Ghost
@@ -11,6 +11,7 @@ from src.models.player import Player
 def _reachable_cells(
     maze: Maze, start: tuple[int, int]
 ) -> set[tuple[int, int]]:
+    """Collect all positions connected to the starting cell."""
     reachable = {start}
     pending = [start]
 
@@ -38,15 +39,18 @@ class Level:
             raise IndexError("Level index is outside the configured levels.")
 
         settings = config.level[level_index]
-        seed = (config.seed or 42) if level_index == 0 else 0
+        seed = config.seed if level_index == 0 else None
         try:
             generator = MazeGenerator(
-                size=(settings.width, settings.height),
+                width=settings.width,
+                height=settings.height,
+                entry=(0, 0),
+                exit=(settings.height - 1, settings.width - 1),
                 perfect=False,
                 seed=seed,
             )
-            self.maze = Maze(generator.maze)
-        except (IndexError, TypeError, ValueError) as error:
+            self.maze = Maze(generator.generate().grid)
+        except Exception as error:
             raise ValueError(
                 f"Unable to generate maze for level {level_index + 1}."
             ) from error
@@ -72,11 +76,6 @@ class Level:
             ),
         )
         reachable = _reachable_cells(self.maze, player_position)
-        if len(reachable) < config.pacgum + 9:
-            raise ValueError(
-                "Generated maze has too few cells for entities and pacgums."
-            )
-        remaining = reachable - {player_position}
         corners = [
             (0, 0),
             (self.maze.width - 1, 0),
@@ -84,40 +83,20 @@ class Level:
             (self.maze.width - 1, self.maze.height - 1),
         ]
 
-        ghost_positions: list[tuple[int, int]] = []
-        for corner in corners:
-            position = min(
-                remaining,
-                key=lambda cell: (
-                    abs(cell[0] - corner[0]) + abs(cell[1] - corner[1]),
-                    cell[1],
-                    cell[0],
-                ),
-            )
-            ghost_positions.append(position)
-            remaining.remove(position)
-
-        super_pacgums: set[tuple[int, int]] = set()
-        for corner in corners:
-            position = min(
-                remaining,
-                key=lambda cell: (
-                    abs(cell[0] - corner[0]) + abs(cell[1] - corner[1]),
-                    cell[1],
-                    cell[0],
-                ),
-            )
-            super_pacgums.add(position)
-            remaining.remove(position)
+        if not reachable.issuperset(corners):
+            raise ValueError("Generated maze has unreachable corners.")
+        remaining = reachable.difference(corners, {player_position})
+        if not remaining:
+            raise ValueError("Generated maze has no room for pacgums.")
+        minimum = len(reachable) // 2 + 1
+        count = min(len(remaining), max(config.pacgum, minimum))
+        if count != config.pacgum:
+            print(f"Adjusted pacgum count to {count} for this maze.")
 
         self.player = Player(
             *player_position,
             lives=config.lives if lives is None else lives,
         )
-        self.ghosts = [Ghost(*position) for position in ghost_positions]
-        self.super_pacgums = super_pacgums
-        self.pacgums = set(
-            Random(seed if level_index == 0 else None).sample(
-                sorted(remaining), config.pacgum
-            )
-        )
+        self.ghosts = [Ghost(*position) for position in corners]
+        self.super_pacgums = set(corners)
+        self.pacgums = set(Random(seed).sample(sorted(remaining), count))

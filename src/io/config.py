@@ -7,15 +7,15 @@ from pydantic import BaseModel, Field, ValidationError
 class LevelConfig(BaseModel):
     """Represent the configuration of a game level."""
 
-    width: int = Field(default=20, ge=1)
-    height: int = Field(default=20, ge=1)
+    width: int = Field(default=20, ge=9, le=50)
+    height: int = Field(default=20, ge=7, le=50)
 
 
 class GameConfig(BaseModel):
     """Represent the main game configuration."""
 
     highscore_filename: str = Field(
-        default="highscores.json", min_length=1
+        default="highscores.json", min_length=1, pattern=r"^[^\x00]+$"
     )
     lives: int = Field(default=3, ge=1)
     pacgum: int = Field(default=42, ge=1)
@@ -23,7 +23,7 @@ class GameConfig(BaseModel):
     points_per_super_pacgum: int = Field(default=50, ge=0)
     points_per_ghost: int = Field(default=200, ge=0)
     seed: int = Field(default=42, ge=0)
-    level_max_time: int = Field(default=90, ge=1)
+    level_max_time: int = Field(default=90, ge=1, le=86400)
     level: list[LevelConfig] = Field(
         default_factory=lambda: [
             LevelConfig(width=i, height=i)
@@ -92,9 +92,16 @@ def load_config(filename: str) -> GameConfig:
         data = read_config(path)
     except FileNotFoundError:
         raise ValueError(f"Configuration file not found: {filename}") from None
-    except json.JSONDecodeError:
+    except (json.JSONDecodeError, RecursionError):
         raise ValueError("Invalid JSON configuration.") from None
     except (OSError, UnicodeError):
         raise ValueError("Cannot read configuration file.") from None
 
-    return validate_config(data)
+    config = validate_config(data)
+    try:
+        if Path(config.highscore_filename).resolve() == path.resolve():
+            print("Warning: Score path matches configuration. Using fallback.")
+            config.highscore_filename = str(path.with_suffix(".scores.json"))
+    except (OSError, RuntimeError):
+        raise ValueError("Invalid highscore path.") from None
+    return config
