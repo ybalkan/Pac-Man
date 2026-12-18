@@ -131,7 +131,7 @@ Use the assigned package as-is. Do not implement another generator or modify the
 Package details recorded during initial inspection: `mazegenerator` v2.1.0, MIT license, no declared external dependencies, `MazeGenerator` class and `list[list[int]]` maze output. Runtime verification is still required.
 
 ```bash
-pip install mazegenerator-2.1.0-py3-none-any.whl
+pip install mazegen-1.0.0-py3-none-any.whl
 ```
 
 Illustrative usage:
